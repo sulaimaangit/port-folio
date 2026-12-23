@@ -401,7 +401,7 @@ export class TerminalShell {
       [{ text: 'Name: ', tone: 'hi' }, { text: profile.name }],
       [{ text: 'Role: ', tone: 'hi' }, { text: profile.role }],
       [{ text: 'Work: ', tone: 'hi' }, { text: profile.currentRole }],
-      [{ text: 'Uptime: ', tone: 'hi' }, { text: `${stats[0].value} years in industry` }],
+      [{ text: 'Uptime: ', tone: 'hi' }, { text: `${stats[0].value} years in the industry` }],
       [{ text: 'Focus: ', tone: 'hi' }, { text: profile.focus }],
       [{ text: 'Stack: ', tone: 'hi' }, { text: 'Java · Spring Boot · Angular · AWS' }],
       [{ text: 'Shell: ', tone: 'hi' }, { text: 'bash 5.2' }],
