@@ -1,0 +1,51 @@
+<section class="skills-section section-wrap">
+  <div class="skills-heading">
+    <h2>What I work with<span>.</span></h2>
+    <p>The tools and practices I use day to day, from writing the code to keeping it healthy in production.</p>
+  </div>
+
+  <div class="skill-grid">
+    @for (group of skillGroups; track group.id) {
+      <article class="skill-card">
+        <header>
+          <span class="skill-path" aria-hidden="true">$ cat skills/{{ group.id }}.txt</span>
+          <h3>{{ group.label }}</h3>
+        </header>
+        <ul>
+          @for (item of group.items; track item) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+      </article>
+    }
+  </div>
+
+  <div class="extras" [class.has-certs]="certifications.length > 0">
+    <article class="extra-block">
+      <h3><span aria-hidden="true">#</span> Highlights</h3>
+      <ul class="achievements">
+        @for (item of achievements; track item) {
+          <li>{{ item }}</li>
+        }
+      </ul>
+    </article>
+
+    @if (certifications.length > 0) {
+      <article class="extra-block">
+        <h3><span aria-hidden="true">#</span> Certifications</h3>
+        <ul class="certs">
+          @for (cert of certifications; track cert.name) {
+            <li>
+              @if (cert.url) {
+                <a [href]="cert.url" target="_blank" rel="noreferrer">{{ cert.name }} ↗</a>
+              } @else {
+                <span>{{ cert.name }}</span>
+              }
+              <small>{{ cert.issuer }} · {{ cert.year }}</small>
+            </li>
+          }
+        </ul>
+      </article>
+    }
+  </div>
+</section>

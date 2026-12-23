@@ -1,12 +1,71 @@
 <section class="work-section section-wrap">
   <div class="section-heading">
     <div>
-    <h2>Systems built<br>to do real work.</h2>
+      <h2>Systems built<br />to do real work.</h2>
+    </div>
+    <p class="section-note">Full stack product development and reliable cloud delivery. Select a project for details.</p>
   </div>
-  <p class="section-note">Full stack product development and reliable cloud delivery.</p>
-</div>
+
   <div class="project-grid">
-    <article class="project-card project-large"><a class="project-image project-image-one" routerLink="/connect" aria-label="E-commerce microservices platform"><span class="project-shape shape-one"></span><span class="image-caption">COMMERCE<br>PLATFORM</span><span class="arrow-circle">↗</span></a><div class="project-meta"><div><h3>E-Commerce Microservices Platform</h3><p>Modular commerce services and Angular experiences for catalog, cart, checkout, and order tracking.</p></div><span>JAVA · ANGULAR · AWS</span></div></article>
-    <article class="project-card"><a class="project-image project-image-three" routerLink="/connect" aria-label="Cloud-native full stack engineering"><span class="project-shape shape-three"></span><span class="image-caption">CLOUD<br>DELIVERY</span><span class="arrow-circle">↗</span></a><div class="project-meta"><div><h3>Cloud-Ready Full Stack Delivery</h3><p>Spring Boot and Angular applications deployed with AWS, secure IAM roles, CI/CD, and production support.</p></div><span>SPRING · AWS</span></div></article>
+    @for (project of projects; track project.id; let i = $index) {
+      <article class="project-card" [class.is-open]="openId() === project.id">
+        <button
+          type="button"
+          class="project-image"
+          [class.project-image-one]="i % 2 === 0"
+          [class.project-image-three]="i % 2 === 1"
+          [attr.aria-expanded]="openId() === project.id"
+          [attr.aria-controls]="project.id + '-panel'"
+          (click)="toggle(project.id)"
+        >
+          <span class="visually-hidden">{{ openId() === project.id ? 'Hide' : 'Show' }} details for {{ project.title }}</span>
+          <span class="project-shape" [class.shape-one]="i % 2 === 0" [class.shape-three]="i % 2 === 1"></span>
+          <span class="image-caption" aria-hidden="true">{{ project.caption[0] }}<br />{{ project.caption[1] }}</span>
+          <span class="arrow-circle" aria-hidden="true">{{ openId() === project.id ? '−' : '+' }}</span>
+        </button>
+        <div class="project-meta">
+          <div>
+            <h3>{{ project.title }}</h3>
+            <p>{{ project.summary }}</p>
+          </div>
+        </div>
+        <ul class="stack" aria-label="Tech stack">
+          @for (tech of project.stack; track tech) {
+            <li>{{ tech }}</li>
+          }
+        </ul>
+
+        @if (openId() === project.id) {
+          <div class="project-panel" [id]="project.id + '-panel'">
+            <dl>
+              <dt>Problem</dt>
+              <dd>{{ project.problem }}</dd>
+              <dt>My role</dt>
+              <dd>{{ project.role }}</dd>
+            </dl>
+            <p class="panel-label">Highlights</p>
+            <ul class="highlights">
+              @for (item of project.highlights; track item) {
+                <li>{{ item }}</li>
+              }
+            </ul>
+            @if (project.repoUrl || project.liveUrl) {
+              <div class="project-links">
+                @if (project.repoUrl) {
+                  <a [href]="project.repoUrl" target="_blank" rel="noreferrer">Source ↗</a>
+                }
+                @if (project.liveUrl) {
+                  <a [href]="project.liveUrl" target="_blank" rel="noreferrer">Live ↗</a>
+                }
+              </div>
+            }
+          </div>
+        }
+      </article>
+    }
   </div>
+
+  <a class="work-cta" routerLink="/connect" (click)="goToConnect()">
+    Want the deeper story behind these? Let's talk <span aria-hidden="true">→</span>
+  </a>
 </section>

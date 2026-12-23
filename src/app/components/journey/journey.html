@@ -5,22 +5,42 @@
     </div>
   </div>
   <div class="timeline" aria-label="Education and experience timeline">
-    @for (entry of entries; track entry.id) {
-      <article class="timeline-entry">
+    @for (entry of entries; track entry.id; let first = $first) {
+      <article class="timeline-entry" [class.is-current]="first">
         <div class="timeline-row">
           <span class="timeline-date">{{ entry.date }}</span>
           <span class="timeline-marker" aria-hidden="true"></span>
           <span class="timeline-content">
             <span class="timeline-title">{{ entry.title }}</span>
             <span class="timeline-summary">{{ entry.summary }}</span>
+            <span class="timeline-tags">
+              @for (tag of entry.tags; track tag) {
+                <span>{{ tag }}</span>
+              }
+            </span>
           </span>
         </div>
         <div class="timeline-details">
-          <ul>
-            @for (detail of entry.details; track detail) {
-              <li>{{ detail }}</li>
+          <div class="timeline-body">
+            <ul [id]="entry.id + '-details'">
+              @for (detail of entry.details; track detail; let i = $index) {
+                @if (i < visibleDetails || isExpanded(entry.id)) {
+                  <li>{{ detail }}</li>
+                }
+              }
+            </ul>
+            @if (entry.details.length > visibleDetails) {
+              <button
+                type="button"
+                class="timeline-toggle"
+                [attr.aria-expanded]="isExpanded(entry.id)"
+                [attr.aria-controls]="entry.id + '-details'"
+                (click)="toggle(entry.id)"
+              >
+                {{ isExpanded(entry.id) ? '− Show less' : '+ Show all (' + entry.details.length + ')' }}
+              </button>
             }
-          </ul>
+          </div>
         </div>
       </article>
     }

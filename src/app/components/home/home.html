@@ -1,21 +1,40 @@
-<section class="hero section-wrap">
-  <div class="hero-copy">
-    <p class="eyebrow"><span class="eyebrow-line"></span> PORTFOLIO</p>
+<section class="hero">
+  <app-matrix-rain />
+  <div class="hero-inner section-wrap">
+    <p class="eyebrow typed" aria-label="whoami">
+      <span class="prompt" aria-hidden="true">&gt;</span>
+      <span class="typed-text" aria-hidden="true">whoami</span>
+      <span class="typed-cursor" aria-hidden="true"></span>
+    </p>
     <h1>Building reliable software,<br /><span> from code to production.</span></h1>
     <p class="intro">
-      Hi, I'm <strong>Sulaimaan</strong> — a software engineer who builds Spring Boot backends and
-      Angular frontends, ships them to production, and keeps them running.
+      Hi, I'm <strong>{{ profile.shortName }}</strong>, a {{ profile.role }} who builds Spring Boot
+      backends and Angular frontends, ships them to production, and keeps them running.
     </p>
-    <div class="hero-actions">
-      <a class="hero-action-link" routerLink="/about" (click)="scrollToSection('about')"
-        >A little about me <span>↗</span></a
-      >
-      <a class="hero-action-link" routerLink="/journey" (click)="scrollToSection('journey')"
-        >My Journey <span>↗</span></a
-      >
-      <a class="hero-action-link" routerLink="/work" (click)="scrollToSection('work')"
-        >Explore My Work <span>↗</span></a
-      >
+
+    <div class="hero-cta">
+      <a class="cta cta-primary" [href]="profile.resumeUrl" download>
+        Download Resume <span aria-hidden="true">↓</span>
+      </a>
+      <a class="cta" routerLink="/connect" (click)="scrollToSection('connect')">
+        Get in touch <span aria-hidden="true">↗</span>
+      </a>
     </div>
+
+    <nav class="hero-links" aria-label="Jump to section">
+      <a routerLink="/about" (click)="scrollToSection('about')">./about</a>
+      <a routerLink="/skills" (click)="scrollToSection('skills')">./skills</a>
+      <a routerLink="/journey" (click)="scrollToSection('journey')">./journey</a>
+      <a routerLink="/work" (click)="scrollToSection('work')">./work</a>
+    </nav>
+
+    <dl class="stats">
+      @for (stat of stats; track stat.label) {
+        <div class="stat">
+          <dt>{{ stat.label }}</dt>
+          <dd>{{ stat.value }}</dd>
+        </div>
+      }
+    </dl>
   </div>
 </section>
