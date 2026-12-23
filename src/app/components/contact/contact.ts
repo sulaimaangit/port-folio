@@ -12,7 +12,7 @@ export class ContactComponent {
   readonly opportunityMailto =
     `mailto:${profile.email}?subject=${encodeURIComponent("Let's discuss an opportunity")}` +
     `&body=${encodeURIComponent(
-      `Hi ${profile.name.split(' ')[0]},\r\n\r\nI'd like to discuss a role, project, or collaboration.\r\n\r\nHere's a little context:\r\n\r\nBest,\r\n`,
+      `Hi ${profile.shortName},\r\n\r\nI'd like to discuss a role, a project, or a collaboration.\r\n\r\nHere's a little context:\r\n\r\nBest,\r\n`,
     )}`;
 
   private resetTimer?: ReturnType<typeof setTimeout>;

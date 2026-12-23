@@ -64,7 +64,7 @@ export interface Stat {
 export const profile: Profile = {
   name: 'Muhammad Sulaimaan S',
   shortName: 'Sulaimaan',
-  role: 'Java Full Stack Developer',
+  role: 'Java Full-Stack Developer',
   currentRole: 'Software Engineer @ LTM',
   focus: 'Production reliability & DevOps',
   email: 'sulaimaan.works@gmail.com',
@@ -85,29 +85,29 @@ export const journey: JourneyEntry[] = [
     tags: ['Engineering systems', 'Teamwork', 'Event planning'],
     details: [
       'Built a foundation in mechatronics engineering and learned how different engineering systems work together.',
-      'Stayed active in sports and extracurricular activities alongside academic studies.',
-      'Conducted programs through several college clubs and collaborated with fellow students to bring activities together.',
+      'Stayed active in sports and extracurricular activities alongside my studies.',
+      'Organized events through several college clubs, working with fellow students to bring them together.',
       'Developed teamwork, communication, and planning skills through these experiences.',
     ],
   },
   {
     id: 'ltimindtree-internship',
-    date: 'DEC 2022 — FEB 2023',
+    date: 'Dec 2022 — Feb 2023',
     title: 'Internship · LTIMindtree',
     summary: 'Intern Trainee',
     tags: ['Java', 'Spring Boot', 'Angular', 'REST APIs'],
     details: [
       'Engineered backend modules using Java OOP principles and Spring Boot during my internship.',
-      'Designed responsive Angular interfaces and integrated them seamlessly with backend REST APIs.',
+      'Designed responsive Angular interfaces and integrated them with backend REST APIs.',
       'Streamlined data access by implementing Spring-based database operations.',
       'Delivered complete CRUD functionality, enabling end-to-end data creation, retrieval, updates, and deletion.',
     ],
   },
   {
     id: 'ltm-software-engineer',
-    date: 'JUN 2024 — PRESENT',
+    date: 'Jun 2024 — Present',
     title: 'Software Engineer · LTM',
-    summary: 'Backend and Frontend Development, Production Support, and Application Stabilization',
+    summary: 'Backend and frontend development, production support, and application stability',
     tags: ['Java', 'Spring Boot', 'Angular', 'Deployments', 'Incident response'],
     details: [
       'Developed and enhanced backend features using Java and Spring Boot in a full-time development role.',
@@ -135,14 +135,14 @@ export const projects: Project[] = [
     highlights: [
       'Split the domain into independent services for catalog, cart, checkout, and order tracking.',
       'Exposed each service through REST APIs consumed by a responsive Angular UI.',
-      'Implemented full CRUD flows backed by Spring data access and SQL.',
+      'Implemented full CRUD flows backed by Spring-based data access and SQL.',
       'Prepared the services for cloud deployment on AWS.',
     ],
     stack: ['Java', 'Spring Boot', 'Microservices', 'Angular', 'TypeScript', 'SQL', 'AWS'],
   },
   {
     id: 'cloud-delivery',
-    title: 'Cloud-Ready Full Stack Delivery',
+    title: 'Cloud-Ready Full-Stack Delivery',
     caption: ['CLOUD', 'DELIVERY'],
     summary:
       'Spring Boot and Angular applications deployed with AWS, secure IAM roles, CI/CD, and production support.',
@@ -175,8 +175,8 @@ export const skillGroups: SkillGroup[] = [
 ];
 
 export const achievements: string[] = [
-  'Grew from intern to full-time Software Engineer working across backend, frontend, and production.',
-  'The go-to engineer on the team when something breaks in production.',
+  'Grew from intern to full-time Software Engineer, working across backend, frontend, and production support.',
+  'Became the go-to engineer on the team when something breaks in production.',
   'Traced a failed bill confirmation to a persistent lock that was blocking database inserts, a bug that only appeared under real user load.',
   'Turned production insights into permanent fixes by bridging the support and development teams.',
 ];

@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { profile } from '../../data/profile';
+import { profile, yearsSince } from '../../data/profile';
 import { TerminalComponent } from '../terminal/terminal';
 
 @Component({
@@ -10,4 +10,5 @@ import { TerminalComponent } from '../terminal/terminal';
 })
 export class AboutComponent {
   readonly profile = profile;
+  readonly years = yearsSince(profile.careerStart);
 }
