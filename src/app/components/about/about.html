@@ -35,61 +35,6 @@
         </div>
       </dl>
     </div>
-    <aside class="skills-terminal" aria-label="Interactive skills terminal">
-      <div class="terminal-header">
-        <div class="terminal-header-title">
-          <span class="terminal-lights" aria-hidden="true">
-            <span></span><span></span><span></span>
-          </span>
-          <span>TERMINAL</span>
-        </div>
-        <span class="terminal-status">LOCAL SESSION</span>
-      </div>
-
-      <div #history class="terminal-history" aria-live="polite" aria-label="Terminal output">
-        @for (entry of terminalHistory; track $index) {
-          <div class="terminal-entry">
-            <p class="terminal-command">
-              <span class="terminal-command-prompt">C:\portfolio&gt;</span>{{ entry.command }}
-            </p>
-            @for (line of entry.output; track $index) {
-              <p class="terminal-output">{{ line }}</p>
-            }
-          </div>
-        }
-      </div>
-
-      <form class="terminal-prompt" (submit)="runCommand($event)">
-        <label class="visually-hidden" for="skills-terminal-input">Enter a terminal command</label>
-        <span class="terminal-command-prompt" aria-hidden="true">C:\portfolio&gt;</span>
-        <span class="terminal-input-wrap">
-          <input
-            id="skills-terminal-input"
-            type="text"
-            autocomplete="off"
-            autocapitalize="off"
-            spellcheck="false"
-            aria-describedby="skills-terminal-hint"
-            [value]="command"
-            (input)="updateCommand($event)"
-            (click)="updateCursorPosition($event)"
-            (keyup)="updateCursorPosition($event)"
-            (select)="updateCursorPosition($event)"
-            (keydown.arrowup)="navigateHistory($event, -1)"
-            (keydown.arrowdown)="navigateHistory($event, 1)"
-          />
-          <span #cursorMeasure class="terminal-cursor-measure" aria-hidden="true"></span>
-          <span class="terminal-cursor" [style.left.px]="cursorLeft" aria-hidden="true"></span>
-        </span>
-        <button class="terminal-clear" type="button" (click)="clearTerminal()">CLEAR</button>
-        <button type="submit">RUN</button>
-      </form>
-      <div class="terminal-hint" id="skills-terminal-hint">
-        <span>Try:</span>
-        @for (suggestion of suggestions; track suggestion) {
-          <button type="button" (click)="runSuggestion(suggestion)">{{ suggestion }}</button>
-        }
-      </div>
-    </aside>
+    <app-terminal class="about-terminal" />
   </div>
 </section>

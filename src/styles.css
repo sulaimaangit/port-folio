@@ -103,22 +103,6 @@ html {
   color: var(--accent);
 }
 
-.eyebrow {
-  font: 10px var(--mono);
-  letter-spacing: 0.08em;
-  color: var(--muted);
-  margin: 0 0 24px;
-}
-
-.eyebrow-line {
-  display: inline-block;
-  width: 27px;
-  border-top: 1px solid var(--accent);
-  vertical-align: middle;
-  margin-right: 10px;
-}
-
-
 :root {
   --paper: #020805;
   --ink: #c2ffd0;

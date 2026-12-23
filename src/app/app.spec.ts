@@ -20,12 +20,13 @@ describe('App', () => {
     expect(compiled.querySelector('app-footer footer')).toBeTruthy();
   });
 
-  it('should render the hero heading, resume link and stats', async () => {
+  it('should render the hero heading, call to action and stats', async () => {
     const fixture = TestBed.createComponent(HomeComponent);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('h1')?.textContent).toContain('Building reliable software');
-    expect(compiled.querySelector('a[download]')?.getAttribute('href')).toBe('resume.pdf');
+    expect(compiled.querySelector('h1 .cursor')).toBeTruthy();
+    expect(compiled.querySelector('.cta-primary')?.textContent).toContain('Get in touch');
     expect(compiled.querySelectorAll('.stat').length).toBe(4);
   });
 });

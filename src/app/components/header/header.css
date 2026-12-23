@@ -60,18 +60,6 @@
   background: var(--accent);
 }
 
-.topbar nav a.resume-link {
-  padding: 7px 12px;
-  border: 1px solid var(--accent);
-  color: var(--accent);
-}
-
-.topbar nav a.resume-link:hover,
-.topbar nav a.resume-link:focus-visible {
-  background: var(--accent);
-  color: var(--accent-foreground);
-}
-
 .menu-toggle {
   display: none;
   width: 42px;
@@ -124,7 +112,7 @@
   }
 }
 
-@media (max-width: 680px) {
+@media (max-width: 600px) {
   .menu-toggle {
     display: inline-flex;
   }
@@ -160,12 +148,6 @@
 
   .topbar nav a.is-active::after {
     display: none;
-  }
-
-  .topbar nav a.resume-link {
-    margin-top: 8px;
-    padding: 13px 12px;
-    text-align: center;
   }
 }
 

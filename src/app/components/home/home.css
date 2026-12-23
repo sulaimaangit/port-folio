@@ -13,37 +13,6 @@
   padding: 64px 0 80px;
 }
 
-.typed {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--accent);
-  font-size: 13px;
-}
-
-.typed-text {
-  display: inline-block;
-  overflow: hidden;
-  white-space: nowrap;
-  width: 6ch;
-  animation: type 0.9s steps(6, end) 0.3s both;
-}
-
-.typed-cursor {
-  width: 8px;
-  height: 15px;
-  background: var(--accent);
-  animation: blink 1s steps(2, start) infinite;
-}
-
-@keyframes type {
-  from { width: 0; }
-}
-
-@keyframes blink {
-  to { visibility: hidden; }
-}
-
 .hero h1 {
   margin: 0 0 24px;
   font-size: clamp(40px, 6.2vw, 82px);
@@ -55,6 +24,21 @@
 .hero h1 span {
   color: var(--heading-soft);
   text-shadow: 0 0 18px rgba(0, 255, 65, 0.35);
+}
+
+.hero h1 .cursor {
+  display: inline-block;
+  width: 0.45em;
+  height: 0.85em;
+  margin-left: 0.08em;
+  vertical-align: -0.06em;
+  background: var(--accent);
+  box-shadow: 0 0 14px rgba(0, 255, 65, 0.5);
+  animation: blink 1s steps(2, start) infinite;
+}
+
+@keyframes blink {
+  to { visibility: hidden; }
 }
 
 .intro {
@@ -199,8 +183,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .typed-text,
-  .typed-cursor {
+  .hero h1 .cursor {
     animation: none;
   }
 }
