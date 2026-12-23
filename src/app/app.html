@@ -1,6 +1,8 @@
 <div class="site-shell">
+  <a class="skip-link" href="#about" (click)="skipToContent($event)">Skip to content</a>
   <app-header />
   <main>
     <router-outlet />
   </main>
+  <app-footer />
 </div>

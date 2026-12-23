@@ -1,8 +1,33 @@
 import { Component, ElementRef, ViewChild } from '@angular/core';
+import { journey, profile, projects, skillGroups } from '../../data/profile';
 
 interface TerminalEntry {
   command: string;
   output: string[];
+}
+
+export const TERMINAL_SUGGESTIONS = ['whoami', 'skills', 'experience', 'projects', 'contact', 'resume', 'help'];
+
+export function buildCommandResponses(): Record<string, readonly string[]> {
+  const responses: Record<string, readonly string[]> = {
+    whoami: [`${profile.name}`, `${profile.role} · ${profile.currentRole}`, `Focus: ${profile.focus}`],
+    ls: ['about.txt', 'experience/', 'projects/', 'skills/', 'resume.pdf'],
+    'ls skills/': skillGroups.map((group) => `${group.id}.txt`),
+    skills: skillGroups.map((group) => `${group.label.padEnd(15)} ${group.items.join(', ')}`),
+    experience: journey
+      .slice()
+      .reverse()
+      .map((entry) => `${entry.date.padEnd(20)} ${entry.title}`),
+    projects: projects.map((project) => `${project.title}: ${project.stack.slice(0, 4).join(' · ')}`),
+    contact: [`email    ${profile.email}`, `linkedin ${profile.links.linkedin}`, `github   ${profile.links.github}`],
+    resume: ['Opening resume.pdf…'],
+    help: [...TERMINAL_SUGGESTIONS, 'ls', 'ls skills/', 'cat skills/<name>.txt', 'clear'],
+  };
+
+  for (const group of skillGroups) {
+    responses[`cat skills/${group.id}.txt`] = group.items;
+  }
+  return responses;
 }
 
 @Component({
@@ -12,35 +37,21 @@ interface TerminalEntry {
 })
 export class AboutComponent {
   @ViewChild('cursorMeasure') private cursorMeasure?: ElementRef<HTMLSpanElement>;
+  @ViewChild('history') private historyEl?: ElementRef<HTMLDivElement>;
 
-  private readonly commandResponses: Readonly<Record<string, readonly string[]>> = {
-    whoami: ['Java Full Stack Developer', 'Building Spring Boot and Angular applications.'],
-    ls: ['about.txt', 'skills/'],
-    'ls skills/': ['Spring Boot', 'Angular', 'AWS', 'Linux', 'CI/CD'],
-    'cat skills/backend.txt': ['Java', 'Spring Boot', 'Microservices', 'SQL & PostgreSQL'],
-    'cat skills/frontend.txt': ['Angular', 'TypeScript'],
-    'cat skills/platform.txt': ['AWS', 'Linux', 'CI/CD', 'Git & Version Control'],
-    help: [
-      'whoami',
-      'ls',
-      'ls skills/',
-      'cat skills/backend.txt',
-      'cat skills/frontend.txt',
-      'cat skills/platform.txt',
-      'help',
-      'clear',
-    ],
-  };
+  private readonly commandResponses = buildCommandResponses();
+  private pastCommands: string[] = [];
+  private historyIndex = -1;
+
+  readonly profile = profile;
+  readonly suggestions = TERMINAL_SUGGESTIONS;
 
   command = '';
   cursorLeft = 0;
 
   terminalHistory: TerminalEntry[] = [
     { command: 'whoami', output: [...this.commandResponses['whoami']] },
-    {
-      command: 'ls skills/',
-      output: [...this.commandResponses['ls skills/']],
-    },
+    { command: 'skills', output: [...this.commandResponses['skills']] },
   ];
 
   updateCommand(event: Event): void {
@@ -52,10 +63,21 @@ export class AboutComponent {
 
   runCommand(event: SubmitEvent): void {
     event.preventDefault();
-    const command = this.command.trim();
+    this.execute(this.command);
+  }
+
+  runSuggestion(command: string): void {
+    this.execute(command);
+  }
+
+  execute(rawCommand: string): void {
+    const command = rawCommand.trim();
     if (!command) {
       return;
     }
+
+    this.pastCommands = [...this.pastCommands, command];
+    this.historyIndex = -1;
 
     const normalizedCommand = command.toLowerCase();
     if (normalizedCommand === 'clear') {
@@ -63,11 +85,54 @@ export class AboutComponent {
       return;
     }
 
-    const output = this.commandResponses[normalizedCommand] ?? [`command not found: ${command}`];
+    const output = this.commandResponses[normalizedCommand] ?? [
+      `command not found: ${command}`,
+      `type "help" to see what you can run`,
+    ];
 
     this.terminalHistory = [...this.terminalHistory, { command, output: [...output] }];
     this.command = '';
     this.resetCursorPosition();
+
+    if (normalizedCommand === 'resume' && typeof window !== 'undefined') {
+      window.open(profile.resumeUrl, '_blank', 'noopener');
+    }
+    setTimeout(() => {
+      const el = this.historyEl?.nativeElement;
+      if (el) {
+        el.scrollTop = el.scrollHeight;
+      }
+    });
+  }
+
+  navigateHistory(event: Event, direction: -1 | 1): void {
+    if (this.pastCommands.length === 0 || !(event.target instanceof HTMLInputElement)) {
+      return;
+    }
+    event.preventDefault();
+
+    const last = this.pastCommands.length - 1;
+    if (this.historyIndex === -1) {
+      if (direction === 1) {
+        return;
+      }
+      this.historyIndex = last;
+    } else {
+      this.historyIndex += direction;
+    }
+
+    if (this.historyIndex > last) {
+      this.historyIndex = -1;
+      this.command = '';
+    } else {
+      this.historyIndex = Math.max(0, this.historyIndex);
+      this.command = this.pastCommands[this.historyIndex];
+    }
+
+    const input = event.target;
+    input.value = this.command;
+    input.setSelectionRange(this.command.length, this.command.length);
+    this.updateCursorPosition(event);
   }
 
   clearTerminal(): void {

@@ -24,16 +24,16 @@
         teach me something about the world and art. At the core of it all, I like solving problems,
         whether it's a stubborn bug, a tricky rally, or a story worth thinking about.
       </p>
-      <p class="skills-label">CORE TECHNOLOGIES</p>
-      <ul class="skills" aria-label="Core technologies">
-        <li>Java &amp; Spring Boot</li>
-        <li>Angular &amp; TypeScript</li>
-        <li>AWS &amp; CI/CD</li>
-        <li>Microservices</li>
-        <li>SQL &amp; PostgreSQL</li>
-        <li>Linux</li>
-        <li>Git &amp; Version Control</li>
-      </ul>
+      <dl class="now">
+        <div>
+          <dt>Currently</dt>
+          <dd>{{ profile.currentRole }}</dd>
+        </div>
+        <div>
+          <dt>Focus</dt>
+          <dd>{{ profile.focus }}</dd>
+        </div>
+      </dl>
     </div>
     <aside class="skills-terminal" aria-label="Interactive skills terminal">
       <div class="terminal-header">
@@ -46,7 +46,7 @@
         <span class="terminal-status">LOCAL SESSION</span>
       </div>
 
-      <div class="terminal-history" aria-live="polite" aria-label="Terminal output">
+      <div #history class="terminal-history" aria-live="polite" aria-label="Terminal output">
         @for (entry of terminalHistory; track $index) {
           <div class="terminal-entry">
             <p class="terminal-command">
@@ -75,6 +75,8 @@
             (click)="updateCursorPosition($event)"
             (keyup)="updateCursorPosition($event)"
             (select)="updateCursorPosition($event)"
+            (keydown.arrowup)="navigateHistory($event, -1)"
+            (keydown.arrowdown)="navigateHistory($event, 1)"
           />
           <span #cursorMeasure class="terminal-cursor-measure" aria-hidden="true"></span>
           <span class="terminal-cursor" [style.left.px]="cursorLeft" aria-hidden="true"></span>
@@ -82,10 +84,12 @@
         <button class="terminal-clear" type="button" (click)="clearTerminal()">CLEAR</button>
         <button type="submit">RUN</button>
       </form>
-      <p class="terminal-hint" id="skills-terminal-hint">
-        Try <code>whoami</code>, <code>ls skills/</code>, or
-        <code>help</code>
-      </p>
+      <div class="terminal-hint" id="skills-terminal-hint">
+        <span>Try:</span>
+        @for (suggestion of suggestions; track suggestion) {
+          <button type="button" (click)="runSuggestion(suggestion)">{{ suggestion }}</button>
+        }
+      </div>
     </aside>
   </div>
 </section>

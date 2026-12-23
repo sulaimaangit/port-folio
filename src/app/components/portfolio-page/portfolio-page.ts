@@ -1,25 +1,45 @@
-import { AfterViewInit, Component, ElementRef, QueryList, ViewChildren } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  ElementRef,
+  OnDestroy,
+  QueryList,
+  ViewChildren,
+  inject,
+} from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
+import { ActiveSectionService } from '../../services/active-section';
+import { scrollToSection } from '../../utils/scroll-to-section';
 import { AboutComponent } from '../about/about';
 import { ContactComponent } from '../contact/contact';
 import { HomeComponent } from '../home/home';
 import { JourneyComponent } from '../journey/journey';
+import { SkillsComponent } from '../skills/skills';
 import { WorkComponent } from '../work/work';
-import { scrollToSection } from '../../utils/scroll-to-section';
 
 @Component({
   selector: 'app-portfolio-page',
-  imports: [HomeComponent, AboutComponent, JourneyComponent, WorkComponent, ContactComponent],
+  imports: [
+    HomeComponent,
+    AboutComponent,
+    SkillsComponent,
+    JourneyComponent,
+    WorkComponent,
+    ContactComponent,
+  ],
   templateUrl: './portfolio-page.html',
   styleUrl: './portfolio-page.css',
 })
-export class PortfolioPageComponent implements AfterViewInit {
+export class PortfolioPageComponent implements AfterViewInit, OnDestroy {
   @ViewChildren('pageSection', { read: ElementRef })
   private pageSections!: QueryList<ElementRef<HTMLElement>>;
 
-  constructor(private readonly route: ActivatedRoute) {}
+  private readonly route = inject(ActivatedRoute);
+  private readonly activeSection = inject(ActiveSectionService);
 
   ngAfterViewInit(): void {
+    this.activeSection.observe(this.pageSections.map(({ nativeElement }) => nativeElement));
+
     const sectionId = this.route.snapshot.data['scrollTo'];
     if (typeof sectionId !== 'string') {
       return;
@@ -31,5 +51,9 @@ export class PortfolioPageComponent implements AfterViewInit {
     }
 
     scrollToSection(sectionId);
+  }
+
+  ngOnDestroy(): void {
+    this.activeSection.disconnect();
   }
 }
