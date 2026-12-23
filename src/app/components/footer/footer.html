@@ -1,22 +1,6 @@
 <footer class="footer">
-  <div class="footer-inner section-wrap">
-    <div class="footer-brand">
-      <a class="wordmark" routerLink="/" (click)="scrollTo('home')">MS<span>.</span></a>
-      <p>{{ profile.role }} · {{ profile.currentRole }}</p>
-    </div>
-    <nav aria-label="Footer navigation">
-      @for (link of links; track link.id) {
-        <a [routerLink]="link.path" (click)="scrollTo(link.id)">{{ link.label }}</a>
-      }
-    </nav>
-    <div class="footer-social">
-      <a [href]="'mailto:' + profile.email">Email ↗</a>
-      <a [href]="profile.links.linkedin" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-      <a [href]="profile.links.github" target="_blank" rel="noreferrer">GitHub ↗</a>
-    </div>
-  </div>
-  <p class="footer-base section-wrap">
-    <span>© {{ year }} {{ profile.name }}</span>
+  <p class="section-wrap">
+    <span>© {{ year }} {{ name }}</span>
     <span aria-hidden="true">// built with Angular</span>
   </p>
 </footer>
@@ -28,7 +12,7 @@
   [attr.tabindex]="showBackToTop() ? null : -1"
   [attr.aria-hidden]="!showBackToTop()"
   aria-label="Back to top"
-  (click)="scrollTo('home')"
+  (click)="backToTop()"
 >
   ↑
 </button>
