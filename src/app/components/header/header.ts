@@ -1,6 +1,5 @@
 import { Component, ElementRef, HostListener, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { profile } from '../../data/profile';
 import { ActiveSectionService } from '../../services/active-section';
 import { scrollToSection as scrollToPageSection } from '../../utils/scroll-to-section';
 
@@ -21,7 +20,6 @@ export class HeaderComponent {
 
   readonly activeId = inject(ActiveSectionService).activeId;
   readonly progress = signal(0);
-  readonly resumeUrl = profile.resumeUrl;
   readonly links: NavLink[] = [
     { id: 'about', path: '/about', label: 'Overview' },
     { id: 'skills', path: '/skills', label: 'Skills' },

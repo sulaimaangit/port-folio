@@ -15,11 +15,8 @@ export interface Profile {
   role: string;
   currentRole: string;
   focus: string;
-  location?: string;
   email: string;
   links: ProfileLinks;
-  /** Path relative to the site root. Put the file at public/resume.pdf. */
-  resumeUrl: string;
   /** First month of full-time work, as YYYY-MM. Drives the "years of experience" stat. */
   careerStart: string;
 }
@@ -76,7 +73,6 @@ export const profile: Profile = {
     github: 'https://github.com/sulaimaangit',
     calendar: 'https://calendar.app.google/oArVS3S9dbDfCv6Q7',
   },
-  resumeUrl: 'resume.pdf',
   careerStart: '2024-06',
 };
 

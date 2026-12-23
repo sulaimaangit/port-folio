@@ -1,0 +1,59 @@
+<div class="terminal" role="region" aria-label="Interactive Linux terminal">
+  <div class="titlebar">
+    <span class="lights" aria-hidden="true"><span></span><span></span><span></span></span>
+    <span class="title">{{ user }}&#64;{{ host }}: {{ path }}</span>
+    <span class="shell-name" aria-hidden="true">bash</span>
+  </div>
+
+  <div #history class="screen" aria-live="polite" (click)="focusInput()">
+    @for (entry of entries; track $index) {
+      @if (entry.path !== null) {
+        <p class="line">
+          <span class="ps1"
+            ><span class="ps1-user">{{ user }}&#64;{{ host }}</span>:</span
+          ><span class="ps1-path">{{ entry.path }}</span>$ {{ entry.command }}
+        </p>
+      }
+      @for (line of entry.output; track $index) {
+        <p class="line">
+          @for (segment of line; track $index) {
+            <span [class]="segment.tone ? 'tone-' + segment.tone : ''">{{ segment.text }}</span>
+          }
+        </p>
+      }
+    }
+
+    <form class="line prompt" (submit)="onSubmit($event)">
+      <label class="visually-hidden" for="terminal-input">Terminal command</label>
+      <span class="ps1" aria-hidden="true"
+        ><span class="ps1-user">{{ user }}&#64;{{ host }}</span>:</span
+      ><span class="ps1-path" aria-hidden="true">{{ path }}</span><span aria-hidden="true">$&nbsp;</span>
+      <span class="input-wrap">
+        <input
+          #input
+          id="terminal-input"
+          type="text"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          enterkeyhint="send"
+          aria-describedby="terminal-hint"
+          (input)="onInput($event)"
+          (keydown)="onKeydown($event)"
+          (keyup)="updateCursorPosition()"
+          (click)="updateCursorPosition()"
+          (select)="updateCursorPosition()"
+        />
+        <span #cursorMeasure class="cursor-measure" aria-hidden="true"></span>
+        <span class="cursor" [style.left.px]="cursorLeft" aria-hidden="true"></span>
+      </span>
+    </form>
+  </div>
+
+  <div class="hint" id="terminal-hint">
+    <span>try:</span>
+    @for (suggestion of suggestions; track suggestion) {
+      <button type="button" (click)="runSuggestion(suggestion)">{{ suggestion }}</button>
+    }
+  </div>
+</div>

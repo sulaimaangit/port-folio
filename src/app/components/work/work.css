@@ -10,10 +10,6 @@
   margin-bottom: 45px;
 }
 
-.section-heading .eyebrow {
-  margin-bottom: 16px;
-}
-
 .section-heading h2 {
   font-size: clamp(37px, 4.7vw, 59px);
   line-height: 1.05;
