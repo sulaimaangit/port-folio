@@ -1,6 +1,12 @@
 <section class="hero">
   <app-matrix-rain />
   <div class="hero-inner section-wrap">
+    @if (profile.availability) {
+      <a class="status" routerLink="/connect" (click)="scrollToSection('connect')">
+        <span class="status-dot" aria-hidden="true"></span>
+        {{ profile.availability }}
+      </a>
+    }
     <h1>
       Building reliable software,<br /><span
         >from code to production.<span class="cursor" aria-hidden="true"></span
