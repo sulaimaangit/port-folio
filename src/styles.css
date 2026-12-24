@@ -78,6 +78,30 @@ html {
   transform: none;
 }
 
+/* Scroll reveal, driven by RevealDirective. */
+/* Component hosts are inline by default; :where() keeps this overridable by any :host rule. */
+:where(.reveal) {
+  display: block;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

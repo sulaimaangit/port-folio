@@ -19,6 +19,8 @@ export interface Profile {
   links: ProfileLinks;
   /** First month of full-time work, as YYYY-MM. Drives the "years of experience" stat. */
   careerStart: string;
+  /** Status badge above the homepage headline. Set to null to hide it. */
+  availability: string | null;
 }
 
 export interface JourneyEntry {
@@ -74,6 +76,7 @@ export const profile: Profile = {
     calendar: 'https://calendar.app.google/oArVS3S9dbDfCv6Q7',
   },
   careerStart: '2024-06',
+  availability: 'Open to new opportunities',
 };
 
 export const journey: JourneyEntry[] = [

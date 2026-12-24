@@ -2,11 +2,12 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { App } from './app';
 import { HomeComponent } from './components/home/home';
+import { PortfolioPageComponent } from './components/portfolio-page/portfolio-page';
 
 describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [App, HomeComponent],
+      imports: [App, HomeComponent, PortfolioPageComponent],
       providers: [provideRouter([])],
     }).compileComponents();
   });
@@ -27,5 +28,14 @@ describe('App', () => {
     expect(compiled.querySelector('h1 .cursor')).toBeTruthy();
     expect(compiled.querySelector('.cta-primary')?.textContent).toContain('Get in touch');
     expect(compiled.querySelectorAll('.stat').length).toBe(4);
+    expect(compiled.querySelector('.status')?.textContent).toContain('Open to new opportunities');
+  });
+
+  it('should have exactly one h1 on the portfolio page', async () => {
+    const fixture = TestBed.createComponent(PortfolioPageComponent);
+    await fixture.whenStable();
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelectorAll('h1').length).toBe(1);
+    expect(compiled.querySelectorAll('.reveal').length).toBe(5);
   });
 });

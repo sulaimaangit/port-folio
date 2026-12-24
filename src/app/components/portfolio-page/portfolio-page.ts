@@ -8,6 +8,7 @@ import {
   inject,
 } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
+import { RevealDirective } from '../../directives/reveal';
 import { ActiveSectionService } from '../../services/active-section';
 import { scrollToSection } from '../../utils/scroll-to-section';
 import { AboutComponent } from '../about/about';
@@ -26,6 +27,7 @@ import { WorkComponent } from '../work/work';
     JourneyComponent,
     WorkComponent,
     ContactComponent,
+    RevealDirective,
   ],
   templateUrl: './portfolio-page.html',
   styleUrl: './portfolio-page.css',
