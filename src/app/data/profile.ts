@@ -25,8 +25,6 @@ export interface Profile {
   domains: string;
   lookingFor: string;
   learning: string;
-  /** Rough split of a typical week at the current job. */
-  workSplit: string;
 }
 
 export interface JourneyEntry {
@@ -74,9 +72,9 @@ export interface Stat {
 export const profile: Profile = {
   name: 'Muhammad Sulaimaan S',
   shortName: 'Sulaimaan',
-  role: 'Java Backend Engineer',
+  role: 'Backend & DevOps Engineer',
   currentRole: 'Software Engineer @ LTM',
-  focus: 'Production reliability & DevOps',
+  focus: 'DevOps & production reliability',
   email: 'sulaimaan.works@gmail.com',
   links: {
     linkedin: 'https://www.linkedin.com/in/muhammadsulaimaan',
@@ -87,9 +85,8 @@ export const profile: Profile = {
   availability: 'Open to new opportunities',
   location: 'Chennai, India · Open to relocation',
   domains: 'Retail & Banking',
-  lookingFor: 'Backend Engineer · DevOps roles',
+  lookingFor: 'DevOps Engineer roles',
   learning: 'AWS certification · Networking',
-  workSplit: '~65% production support · ~25% development',
 };
 
 /** Quick facts shown in the Overview section, in display order. */
@@ -97,7 +94,6 @@ export const overviewFacts: { label: string; value: string }[] = [
   { label: 'Based in', value: profile.location },
   { label: 'Currently', value: profile.currentRole },
   { label: 'Domains', value: profile.domains },
-  { label: 'Typical week', value: profile.workSplit },
   { label: 'Looking for', value: profile.lookingFor },
   { label: 'Learning', value: profile.learning },
 ];
@@ -143,26 +139,45 @@ export const journey: JourneyEntry[] = [
     id: 'ltm-software-engineer',
     date: 'Jun 2024 — Present',
     title: 'Software Engineer · LTM',
-    summary: 'Backend and frontend development, production support, and application stability',
-    tags: ['Java', 'Spring Boot', 'Angular', 'Deployments', 'Incident response'],
+    summary: 'Backend development, release management, and production operations',
+    tags: ['Deployments', 'Monitoring', 'Incident response', 'Java', 'Spring Boot'],
     details: [
-      'Developed and enhanced backend features using Java and Spring Boot in a full-time development role.',
       `Managed ${impact.deployments} production deployments and routine maintenance for an application serving ${impact.users} users.`,
-      `Traced ${impact.incidents} production incidents to their root cause.`,
-      'Built and maintained REST APIs that supported key application functionality.',
-      'Collaborated with the team to fix defects, improve code quality, and deliver features on schedule.',
-      'Worked closely with the development team to resolve critical issues and make the application more stable.',
       'Monitored application health and responded to incidents to reduce downtime and improve reliability.',
-      'Bridged support and development by sharing production insights that led to permanent fixes.',
+      `Traced ${impact.incidents} production incidents to their root cause.`,
+      'Developed and enhanced backend features using Java and Spring Boot.',
+      'Built and maintained REST APIs that supported key application functionality.',
+      'Worked closely with the development team to resolve critical issues and make the application more stable.',
+      'Collaborated with the team to fix defects, improve code quality, and deliver features on schedule.',
+      'Bridged operations and development by sharing production insights that led to permanent fixes.',
     ],
   },
 ];
 
 export const projects: Project[] = [
   {
+    id: 'cloud-delivery',
+    title: 'Cloud Delivery & Operations',
+    caption: ['CLOUD', 'DELIVERY'],
+    status: 'In development',
+    summary:
+      'Spring Boot applications deployed to AWS with scoped IAM roles, CI/CD pipelines, and monitoring.',
+    problem:
+      'Shipping an application is only half the job: it has to be deployed safely, monitored, and kept stable once real users arrive.',
+    role: 'Owned deployments, access setup, and day-to-day production operations.',
+    highlights: [
+      'Deployed Spring Boot and Angular applications to AWS.',
+      'Secured access to cloud resources with scoped IAM roles.',
+      'Automated build and release steps with CI/CD pipelines.',
+      'Monitored application health and traced production incidents to their root cause.',
+    ],
+    stack: ['AWS', 'IAM', 'CI/CD', 'Linux', 'Spring Boot', 'Angular'],
+  },
+  {
     id: 'commerce-platform',
     title: 'E-Commerce Microservices Platform',
     caption: ['COMMERCE', 'PLATFORM'],
+    status: 'In development',
     summary:
       'Modular commerce services and Angular experiences for catalog, cart, checkout, and order tracking.',
     problem:
@@ -175,23 +190,6 @@ export const projects: Project[] = [
       'Prepared the services for cloud deployment on AWS.',
     ],
     stack: ['Java', 'Spring Boot', 'Microservices', 'Angular', 'TypeScript', 'SQL', 'AWS'],
-  },
-  {
-    id: 'cloud-delivery',
-    title: 'Cloud-Ready Full-Stack Delivery',
-    caption: ['CLOUD', 'DELIVERY'],
-    summary:
-      'Spring Boot and Angular applications deployed with AWS, secure IAM roles, CI/CD, and production support.',
-    problem:
-      'Shipping an application is only half the job: it has to be deployed safely, monitored, and kept stable once real users arrive.',
-    role: 'Owned deployments, access setup, and day-to-day production support.',
-    highlights: [
-      'Deployed Spring Boot and Angular applications to AWS.',
-      'Secured access to cloud resources with scoped IAM roles.',
-      'Automated build and release steps with CI/CD pipelines.',
-      'Monitored application health and traced production incidents to their root cause.',
-    ],
-    stack: ['Spring Boot', 'Angular', 'AWS', 'IAM', 'CI/CD', 'Linux'],
   },
   {
     id: 'ipl-auction',
@@ -215,27 +213,27 @@ export const projects: Project[] = [
 ];
 
 export const skillGroups: SkillGroup[] = [
+  { id: 'platform', label: 'Cloud & DevOps', items: ['AWS', 'IAM', 'Docker', 'CI/CD', 'Linux', 'Deployments'] },
+  {
+    id: 'operations',
+    label: 'Operations',
+    items: ['Release management', 'Incident response', 'Root-cause analysis', 'Monitoring & alerting', 'Jira & ServiceNow', 'Git & version control'],
+  },
   {
     id: 'backend',
     label: 'Backend',
     items: ['Java', 'Spring Boot', 'Microservices', 'REST APIs', 'MySQL & PostgreSQL', 'SQL Server (SSMS)'],
   },
   { id: 'frontend', label: 'Frontend', items: ['Angular', 'TypeScript', 'HTML & CSS'] },
-  { id: 'platform', label: 'Cloud & DevOps', items: ['AWS', 'IAM', 'Docker', 'CI/CD', 'Linux', 'Deployments'] },
-  {
-    id: 'practices',
-    label: 'Practices',
-    items: ['Production support', 'Root-cause analysis', 'Incident response', 'Monitoring & alerting', 'Jira & ServiceNow', 'Git & version control'],
-  },
 ];
 
 export const achievements: string[] = [
-  'Grew from intern to full-time Software Engineer, working across backend, frontend, and production support.',
-  `Resolved ${impact.incidents} production incidents as the team's go-to engineer when something breaks.`,
   `Handled ${impact.deployments} production deployments for an application serving ${impact.users} users.`,
-  'Traced a failed bill confirmation to a persistent lock that was blocking database inserts, a bug that only appeared under real user load.',
-  'Fixed a recurring cloud-uplink outage at a retail store by tracing it to two conflicting networks on one internet connection.',
   'Automated a monitoring alert that notifies the team as soon as the database is corrupted.',
+  `Resolved ${impact.incidents} production incidents as the team's go-to engineer when something breaks.`,
+  'Fixed a recurring cloud-uplink outage at a retail store by tracing it to two conflicting networks on one internet connection.',
+  'Traced a failed bill confirmation to a persistent lock that was blocking database inserts, a bug that only appeared under real user load.',
+  'Grew from intern to full-time Software Engineer, moving from backend development into deployments and production operations.',
 ];
 
 /**
@@ -254,14 +252,13 @@ export function yearsSince(start: string, now: Date = new Date()): number {
 
 export function buildStats(now: Date = new Date()): Stat[] {
   const technologies = new Set(
-    skillGroups.filter((group) => group.id !== 'practices').flatMap((group) => group.items),
+    skillGroups.filter((group) => group.id !== 'operations').flatMap((group) => group.items),
   );
-  const roles = journey.filter((entry) => entry.id !== 'mechatronics-degree').length;
 
   return [
     { value: `${yearsSince(profile.careerStart, now)}+`, label: 'Years of experience' },
-    { value: `${technologies.size}`, label: 'Technologies' },
-    { value: `${roles}`, label: 'Engineering roles' },
+    { value: impact.deployments, label: 'Production deployments' },
     { value: impact.incidents, label: 'Incidents resolved' },
+    { value: `${technologies.size}`, label: 'Technologies' },
   ];
 }

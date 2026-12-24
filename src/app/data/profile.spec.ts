@@ -12,7 +12,8 @@ describe('profile data', () => {
     const stats = buildStats(new Date(2026, 11, 24));
     expect(stats).toHaveLength(4);
     expect(stats[0]).toEqual({ value: '2.5+', label: 'Years of experience' });
-    expect(Number(stats[1].value)).toBeGreaterThan(0);
-    expect(stats[3]).toEqual({ value: '75+', label: 'Incidents resolved' });
+    expect(stats[1]).toEqual({ value: '50+', label: 'Production deployments' });
+    expect(stats[2]).toEqual({ value: '75+', label: 'Incidents resolved' });
+    expect(Number(stats[3].value)).toBeGreaterThan(0);
   });
 });

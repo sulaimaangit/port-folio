@@ -56,6 +56,11 @@
   background: rgba(7, 25, 13, 0.7);
 }
 
+/* With an odd number of facts, the last one spans the row instead of leaving a gap. */
+.facts div:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 .facts dt {
   color: var(--muted);
   font-size: 9px;
