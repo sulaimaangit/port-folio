@@ -197,18 +197,17 @@ export const projects: Project[] = [
     caption: ['IPL', 'AUCTION'],
     status: 'In development',
     summary:
-      "A monolithic Spring Boot and Angular web app that runs a cricket player auction, from live bids to each team's purse.",
+      'A monolithic Spring Boot and Angular web app for running a cricket player auction, from the player list to the final squads.',
     problem:
-      'An auction moves fast: every team needs to see the latest bid quickly, and no team can spend more than its purse.',
+      'An auction organizer has to keep track of every team, every player, and who has been sold to whom, all in one place.',
     role: 'Built the Spring Boot backend and the Angular frontend as a single monolithic application.',
     highlights: [
-      'Live bidding, with the Angular client polling the server so every team sees the latest bid.',
-      "Tracks each team's remaining purse after every purchase and blocks bids it can't cover.",
-      'Player catalogue with roles, base prices, and sold or unsold status.',
-      'Role-based login that separates the auctioneer from the team owners.',
-      'Runs on an embedded H2 database, so it starts with no external setup.',
+      'Admin screen to add, edit, and delete teams and players, with a category and price for each player.',
+      'Organizer screen to filter unsold players by category, assign them to teams, and release them again.',
+      'Sold and unsold status and team squads kept in MySQL through Spring Data JPA.',
+      'Planned next: secure role-based login, team budget limits, and live bidding.',
     ],
-    stack: ['Java', 'Spring Boot', 'Angular', 'TypeScript', 'REST APIs', 'H2'],
+    stack: ['Java', 'Spring Boot', 'Angular', 'TypeScript', 'REST APIs', 'MySQL'],
   },
 ];
 
