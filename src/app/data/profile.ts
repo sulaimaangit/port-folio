@@ -21,6 +21,12 @@ export interface Profile {
   careerStart: string;
   /** Status badge above the homepage headline. Set to null to hide it. */
   availability: string | null;
+  location: string;
+  domains: string;
+  lookingFor: string;
+  learning: string;
+  /** Rough split of a typical week at the current job. */
+  workSplit: string;
 }
 
 export interface JourneyEntry {
@@ -66,7 +72,7 @@ export interface Stat {
 export const profile: Profile = {
   name: 'Muhammad Sulaimaan S',
   shortName: 'Sulaimaan',
-  role: 'Java Full-Stack Developer',
+  role: 'Java Backend Engineer',
   currentRole: 'Software Engineer @ LTM',
   focus: 'Production reliability & DevOps',
   email: 'sulaimaan.works@gmail.com',
@@ -77,14 +83,29 @@ export const profile: Profile = {
   },
   careerStart: '2024-06',
   availability: 'Open to new opportunities',
+  location: 'Chennai, India · Open to relocation',
+  domains: 'Retail & Banking',
+  lookingFor: 'Backend Engineer · DevOps roles',
+  learning: 'AWS certification · Networking',
+  workSplit: '~65% production support · ~25% development',
 };
+
+/** Quick facts shown in the Overview section, in display order. */
+export const overviewFacts: { label: string; value: string }[] = [
+  { label: 'Based in', value: profile.location },
+  { label: 'Currently', value: profile.currentRole },
+  { label: 'Domains', value: profile.domains },
+  { label: 'Typical week', value: profile.workSplit },
+  { label: 'Looking for', value: profile.lookingFor },
+  { label: 'Learning', value: profile.learning },
+];
 
 /**
  * Rough, honest figures from the LTM role. They feed the Journey points, the
  * Highlights list and the homepage stats, so update them here only.
  */
 export const impact = {
-  incidents: '25+',
+  incidents: '75+',
   deployments: '50+',
   users: '10k+',
 };
@@ -176,14 +197,14 @@ export const skillGroups: SkillGroup[] = [
   {
     id: 'backend',
     label: 'Backend',
-    items: ['Java', 'Spring Boot', 'Microservices', 'REST APIs', 'SQL & PostgreSQL'],
+    items: ['Java', 'Spring Boot', 'Microservices', 'REST APIs', 'MySQL & PostgreSQL', 'SQL Server (SSMS)'],
   },
   { id: 'frontend', label: 'Frontend', items: ['Angular', 'TypeScript', 'HTML & CSS'] },
-  { id: 'platform', label: 'Cloud & DevOps', items: ['AWS', 'IAM', 'CI/CD', 'Linux', 'Deployments'] },
+  { id: 'platform', label: 'Cloud & DevOps', items: ['AWS', 'IAM', 'Docker', 'CI/CD', 'Linux', 'Deployments'] },
   {
     id: 'practices',
     label: 'Practices',
-    items: ['Production support', 'Root-cause analysis', 'Incident response', 'Git & version control'],
+    items: ['Production support', 'Root-cause analysis', 'Incident response', 'Monitoring & alerting', 'Jira & ServiceNow', 'Git & version control'],
   },
 ];
 
@@ -192,7 +213,8 @@ export const achievements: string[] = [
   `Resolved ${impact.incidents} production incidents as the team's go-to engineer when something breaks.`,
   `Handled ${impact.deployments} production deployments for an application serving ${impact.users} users.`,
   'Traced a failed bill confirmation to a persistent lock that was blocking database inserts, a bug that only appeared under real user load.',
-  'Turned production insights into permanent fixes by bridging the support and development teams.',
+  'Fixed a recurring cloud-uplink outage at a retail store by tracing it to two conflicting networks on one internet connection.',
+  'Automated a monitoring alert that notifies the team as soon as the database is corrupted.',
 ];
 
 /**

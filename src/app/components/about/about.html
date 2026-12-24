@@ -1,38 +1,40 @@
 <section class="about-section">
   <div class="about-inner section-wrap">
     <div class="about-copy">
-      <h2 appScramble>Engineering with<br /><span>purpose and curiosity.</span></h2>
-      <p>
-        I'm a full-stack developer with {{ years }} years of experience building Spring Boot
-        services and Angular applications. I started as an intern, grew into backend development,
-        and now work in production support, where I get to do what I enjoy most: debugging and
-        deployments. I'm usually the go-to person when something breaks. I like digging until I
-        find the root cause, and I pick up the tools around an application quickly.
+      <h2 appScramble>Java backend engineer,<br /><span>keeping production steady.</span></h2>
+      <p class="lead">
+        I'm a Java backend engineer based in Chennai with {{ years }} years of experience on retail
+        and banking applications. I've built efficient, stable features with Spring Boot and
+        Angular, and today I spend most of my time in production support: keeping deployments
+        controlled, reporting on live incidents, and resolving them at the code level.
       </p>
 
       <p>
-        Some of my best lessons came from the hardest moments. Spring beans took me a while to
-        grasp, until consistent practice finally made the flow of objects click. In production, I
-        once traced a failed bill confirmation to a persistent lock in the code that was blocking
-        the database from inserting data. It was the kind of bug that only shows up when real users
-        are involved. I'm always looking for ways to automate and simplify my work, which is what pulls
-        me toward DevOps.
+        What I'm best at is finding the real problem. I lean on critical thinking and reasoning to
+        trace faults to their root cause, whether they sit in the code, the database, or the
+        network. At one retail store, the service linking our server to the cloud kept going down.
+        I traced it to the store's network setup: two networks, one public and one for the server,
+        on the same internet connection. Removing the public one fixed it for good.
       </p>
 
       <p>
-        Outside work, I stay active in sports and review films on Letterboxd, especially ones that
-        teach me something about the world or about art. At the core of it all, I like solving problems,
-        whether it's a stubborn bug, a tricky rally, or a story worth thinking about.
+        I like automating the work around an application, too. I set up a monitoring alert that
+        notifies the team as soon as the database is corrupted, and that habit is what's pulling me
+        toward DevOps. I'm now working toward an AWS certification and building my networking
+        skills, with my next step in backend engineering or DevOps.
       </p>
-      <dl class="now">
-        <div>
-          <dt>Currently</dt>
-          <dd>{{ profile.currentRole }}</dd>
-        </div>
-        <div>
-          <dt>Focus</dt>
-          <dd>{{ profile.focus }}</dd>
-        </div>
+
+      <p>
+        Outside work, you'll find me on a badminton court or at a table tennis table. Both reward
+        what I enjoy at work: reading a situation quickly and reacting to it.
+      </p>
+      <dl class="facts">
+        @for (fact of facts; track fact.label) {
+          <div>
+            <dt>{{ fact.label }}</dt>
+            <dd>{{ fact.value }}</dd>
+          </div>
+        }
       </dl>
     </div>
     <app-terminal class="about-terminal" />
