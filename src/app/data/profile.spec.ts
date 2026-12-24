@@ -13,6 +13,6 @@ describe('profile data', () => {
     expect(stats).toHaveLength(4);
     expect(stats[0]).toEqual({ value: '2.5+', label: 'Years of experience' });
     expect(Number(stats[1].value)).toBeGreaterThan(0);
-    expect(stats[3]).toEqual({ value: '25+', label: 'Incidents resolved' });
+    expect(stats[3]).toEqual({ value: '75+', label: 'Incidents resolved' });
   });
 });

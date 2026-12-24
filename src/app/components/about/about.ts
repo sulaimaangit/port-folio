@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { profile, yearsSince } from '../../data/profile';
+import { overviewFacts, profile, yearsSince } from '../../data/profile';
 import { TerminalComponent } from '../terminal/terminal';
 import { ScrambleDirective } from '../../directives/scramble';
 
@@ -12,4 +12,5 @@ import { ScrambleDirective } from '../../directives/scramble';
 export class AboutComponent {
   readonly profile = profile;
   readonly years = yearsSince(profile.careerStart);
+  readonly facts = overviewFacts;
 }
