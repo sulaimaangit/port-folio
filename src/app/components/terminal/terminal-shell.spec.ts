@@ -49,6 +49,8 @@ describe('TerminalShell', () => {
     const all = text(shell.execute('cat projects/*').output);
     expect(all).toContain('# E-Commerce Microservices Platform');
     expect(all).toContain('# Cloud-Ready Full-Stack Delivery');
+    expect(all).toContain('# IPL Auction Website');
+    expect(all).toContain('status: In development');
   });
 
   it('prints a tree with a summary', () => {
