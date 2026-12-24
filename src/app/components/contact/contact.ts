@@ -1,8 +1,10 @@
 import { Component, signal } from '@angular/core';
 import { profile } from '../../data/profile';
+import { ScrambleDirective } from '../../directives/scramble';
 
 @Component({
   selector: 'app-contact',
+  imports: [ScrambleDirective],
   templateUrl: './contact.html',
   styleUrl: './contact.css',
 })

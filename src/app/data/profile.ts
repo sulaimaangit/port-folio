@@ -79,6 +79,16 @@ export const profile: Profile = {
   availability: 'Open to new opportunities',
 };
 
+/**
+ * Rough, honest figures from the LTM role. They feed the Journey points, the
+ * Highlights list and the homepage stats, so update them here only.
+ */
+export const impact = {
+  incidents: '25+',
+  deployments: '50+',
+  users: '10k+',
+};
+
 export const journey: JourneyEntry[] = [
   {
     id: 'mechatronics-degree',
@@ -114,10 +124,10 @@ export const journey: JourneyEntry[] = [
     tags: ['Java', 'Spring Boot', 'Angular', 'Deployments', 'Incident response'],
     details: [
       'Developed and enhanced backend features using Java and Spring Boot in a full-time development role.',
+      `Managed ${impact.deployments} production deployments and routine maintenance for an application serving ${impact.users} users.`,
+      `Traced ${impact.incidents} production incidents to their root cause.`,
       'Built and maintained REST APIs that supported key application functionality.',
       'Collaborated with the team to fix defects, improve code quality, and deliver features on schedule.',
-      'Managed deployments and routine maintenance to keep production environments running smoothly.',
-      'Identified and analyzed production bugs, tracing issues to their root cause.',
       'Worked closely with the development team to resolve critical issues and make the application more stable.',
       'Monitored application health and responded to incidents to reduce downtime and improve reliability.',
       'Bridged support and development by sharing production insights that led to permanent fixes.',
@@ -179,7 +189,8 @@ export const skillGroups: SkillGroup[] = [
 
 export const achievements: string[] = [
   'Grew from intern to full-time Software Engineer, working across backend, frontend, and production support.',
-  'Became the go-to engineer on the team when something breaks in production.',
+  `Resolved ${impact.incidents} production incidents as the team's go-to engineer when something breaks.`,
+  `Handled ${impact.deployments} production deployments for an application serving ${impact.users} users.`,
   'Traced a failed bill confirmation to a persistent lock that was blocking database inserts, a bug that only appeared under real user load.',
   'Turned production insights into permanent fixes by bridging the support and development teams.',
 ];
@@ -208,6 +219,6 @@ export function buildStats(now: Date = new Date()): Stat[] {
     { value: `${yearsSince(profile.careerStart, now)}+`, label: 'Years of experience' },
     { value: `${technologies.size}`, label: 'Technologies' },
     { value: `${roles}`, label: 'Engineering roles' },
-    { value: '24/7', label: 'Production mindset' },
+    { value: impact.incidents, label: 'Incidents resolved' },
   ];
 }

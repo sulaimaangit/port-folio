@@ -1,10 +1,12 @@
 import { Component, signal } from '@angular/core';
 import { journey } from '../../data/profile';
+import { ScrambleDirective } from '../../directives/scramble';
 
 const VISIBLE_DETAILS = 4;
 
 @Component({
   selector: 'app-journey',
+  imports: [ScrambleDirective],
   templateUrl: './journey.html',
   styleUrl: './journey.css',
 })
