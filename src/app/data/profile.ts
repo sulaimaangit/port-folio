@@ -174,12 +174,12 @@ export const projects: Project[] = [
     stack: ['AWS', 'IAM', 'CI/CD', 'Linux', 'Spring Boot', 'Angular'],
   },
   {
-    id: 'commerce-platform',
-    title: 'E-Commerce Microservices Platform',
-    caption: ['COMMERCE', 'PLATFORM'],
+    id: 'rigforge',
+    title: 'RigForge',
+    caption: ['RIG', 'FORGE'],
     status: 'In development',
     summary:
-      'Modular commerce services and Angular experiences for catalog, cart, checkout, and order tracking.',
+      'An e-commerce platform built as Spring Boot microservices, with an Angular storefront for catalog, cart, checkout, and order tracking.',
     problem:
       'A shopping flow touches many concerns (catalog, cart, checkout, orders) that become hard to change and scale when they live in one codebase.',
     role: 'Designed and built the Spring Boot services and the Angular frontend that consumes them.',
