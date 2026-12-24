@@ -75,9 +75,9 @@ function buildHome(): DirNode {
       `${profile.name}`,
       `${profile.role} · ${profile.currentRole}`,
       '',
-      'Java backend engineer on retail and banking applications. I build',
-      'stable features with Spring Boot, keep deployments controlled, and',
-      'resolve live production incidents at the code level.',
+      'Backend & DevOps engineer on retail and banking applications. I run',
+      'controlled deployments, monitor live systems, and resolve production',
+      'incidents down to the code. Next step: a full-time DevOps role.',
       '',
       `based in:    ${profile.location}`,
       `looking for: ${profile.lookingFor}`,
@@ -406,7 +406,7 @@ export class TerminalShell {
       [{ text: 'Work: ', tone: 'hi' }, { text: profile.currentRole }],
       [{ text: 'Uptime: ', tone: 'hi' }, { text: `${stats[0].value} years in the industry` }],
       [{ text: 'Focus: ', tone: 'hi' }, { text: profile.focus }],
-      [{ text: 'Stack: ', tone: 'hi' }, { text: 'Java · Spring Boot · Angular · AWS' }],
+      [{ text: 'Stack: ', tone: 'hi' }, { text: 'AWS · Docker · CI/CD · Linux · Spring Boot' }],
       [{ text: 'Shell: ', tone: 'hi' }, { text: 'bash 5.2' }],
     ];
     return logo.map((art, i) => [{ text: art, tone: 'dir' as Tone }, ...(info[i] ?? [])]);
