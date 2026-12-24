@@ -2,10 +2,11 @@ import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { projects } from '../../data/profile';
 import { scrollToSection } from '../../utils/scroll-to-section';
+import { ScrambleDirective } from '../../directives/scramble';
 
 @Component({
   selector: 'app-work',
-  imports: [RouterLink],
+  imports: [ScrambleDirective, RouterLink],
   templateUrl: './work.html',
   styleUrl: './work.css',
 })
