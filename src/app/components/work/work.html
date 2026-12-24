@@ -3,7 +3,7 @@
     <div>
       <h2 appScramble>Systems built<br />to do real work.</h2>
     </div>
-    <p class="section-note">Full-stack product development and reliable cloud delivery. Select a project to see the details.</p>
+    <p class="section-note">From monoliths to microservices, built and delivered to production. Select a project to see the details.</p>
   </div>
 
   <div class="project-grid">
@@ -12,20 +12,25 @@
         <button
           type="button"
           class="project-image"
-          [class.project-image-one]="i % 2 === 0"
-          [class.project-image-three]="i % 2 === 1"
+          [class.project-image-one]="i % 3 !== 1"
+          [class.project-image-three]="i % 3 === 1"
           [attr.aria-expanded]="openId() === project.id"
           [attr.aria-controls]="project.id + '-panel'"
           (click)="toggle(project.id)"
         >
           <span class="visually-hidden">{{ openId() === project.id ? 'Hide' : 'Show' }} details for {{ project.title }}</span>
-          <span class="project-shape" [class.shape-one]="i % 2 === 0" [class.shape-three]="i % 2 === 1"></span>
+          <span class="project-shape" [class.shape-one]="i % 3 === 0" [class.shape-three]="i % 3 === 1" [class.shape-two]="i % 3 === 2"></span>
           <span class="image-caption" aria-hidden="true">{{ project.caption[0] }}<br />{{ project.caption[1] }}</span>
           <span class="arrow-circle" aria-hidden="true">{{ openId() === project.id ? '−' : '+' }}</span>
         </button>
         <div class="project-meta">
           <div>
-            <h3>{{ project.title }}</h3>
+            <h3>
+              {{ project.title }}
+              @if (project.status) {
+                <span class="project-status">{{ project.status }}</span>
+              }
+            </h3>
             <p>{{ project.summary }}</p>
           </div>
         </div>

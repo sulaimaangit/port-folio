@@ -34,6 +34,11 @@
   align-items: start;
 }
 
+/* A lone last card spans the full row instead of leaving a gap. */
+.project-card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 .project-image {
   height: 350px;
   width: 100%;
@@ -107,6 +112,18 @@
   left: 55px;
 }
 
+/* Rising bars, like bids climbing. */
+.shape-two {
+  width: 230px;
+  height: 210px;
+  right: 10%;
+  top: 14%;
+  background:
+    linear-gradient(var(--accent-soft), var(--accent-soft)) 0 100% / 26% 45% no-repeat,
+    linear-gradient(var(--accent-soft), var(--accent-soft)) 50% 100% / 26% 72% no-repeat,
+    linear-gradient(var(--accent), var(--accent)) 100% 100% / 26% 100% no-repeat;
+}
+
 .shape-three {
   width: 200px;
   height: 200px;
@@ -154,6 +171,18 @@
 .project-meta h3 {
   font-size: 15px;
   margin: 0 0 7px;
+}
+
+.project-status {
+  margin-left: 8px;
+  padding: 2px 7px;
+  border: 1px dashed var(--accent);
+  color: var(--accent);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  vertical-align: 2px;
 }
 
 .project-meta p {

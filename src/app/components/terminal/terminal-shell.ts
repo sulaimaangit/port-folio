@@ -48,6 +48,7 @@ function buildHome(): DirNode {
   for (const project of projects) {
     projectFiles[`${project.id}.md`] = file([
       `# ${project.title}`,
+      ...(project.status ? [`status: ${project.status}`] : []),
       '',
       project.summary,
       '',

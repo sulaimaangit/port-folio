@@ -47,6 +47,8 @@ export interface Project {
   role: string;
   highlights: string[];
   stack: string[];
+  /** Optional tag next to the title, e.g. 'In development'. */
+  status?: string;
   repoUrl?: string;
   liveUrl?: string;
 }
@@ -190,6 +192,25 @@ export const projects: Project[] = [
       'Monitored application health and traced production incidents to their root cause.',
     ],
     stack: ['Spring Boot', 'Angular', 'AWS', 'IAM', 'CI/CD', 'Linux'],
+  },
+  {
+    id: 'ipl-auction',
+    title: 'IPL Auction Website',
+    caption: ['IPL', 'AUCTION'],
+    status: 'In development',
+    summary:
+      "A monolithic Spring Boot and Angular web app that runs a cricket player auction, from live bids to each team's purse.",
+    problem:
+      'An auction moves fast: every team needs to see the latest bid quickly, and no team can spend more than its purse.',
+    role: 'Built the Spring Boot backend and the Angular frontend as a single monolithic application.',
+    highlights: [
+      'Live bidding, with the Angular client polling the server so every team sees the latest bid.',
+      "Tracks each team's remaining purse after every purchase and blocks bids it can't cover.",
+      'Player catalogue with roles, base prices, and sold or unsold status.',
+      'Role-based login that separates the auctioneer from the team owners.',
+      'Runs on an embedded H2 database, so it starts with no external setup.',
+    ],
+    stack: ['Java', 'Spring Boot', 'Angular', 'TypeScript', 'REST APIs', 'H2'],
   },
 ];
 
