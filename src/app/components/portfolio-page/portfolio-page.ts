@@ -38,6 +38,7 @@ export class PortfolioPageComponent implements AfterViewInit, OnDestroy {
 
   private readonly route = inject(ActivatedRoute);
   private readonly activeSection = inject(ActiveSectionService);
+  private destroyed = false;
 
   ngAfterViewInit(): void {
     this.activeSection.observe(this.pageSections.map(({ nativeElement }) => nativeElement));
@@ -53,9 +54,20 @@ export class PortfolioPageComponent implements AfterViewInit, OnDestroy {
     }
 
     scrollToSection(sectionId);
+
+    // Fonts that are still loading change the height of the sections above, so aim again
+    // once they are there. Not for the top of the page, which does not move.
+    if (sectionId !== 'home' && document.fonts?.status === 'loading') {
+      void document.fonts.ready.then(() => {
+        if (!this.destroyed) {
+          scrollToSection(sectionId);
+        }
+      });
+    }
   }
 
   ngOnDestroy(): void {
+    this.destroyed = true;
     this.activeSection.disconnect();
   }
 }
