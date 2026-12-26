@@ -1,5 +1,4 @@
 <section class="hero">
-  <app-matrix-rain />
   <div class="hero-inner section-wrap">
     @if (profile.availability) {
       <a class="status" routerLink="/connect" (click)="scrollToSection('connect')">
@@ -8,9 +7,7 @@
       </a>
     }
     <h1>
-      Building reliable software,<br /><span
-        >from code to production.<span class="cursor" aria-hidden="true"></span
-      ></span>
+      Building reliable software,<br /><span>from code to production.</span>
     </h1>
     <p class="intro">
       Hi, I'm <strong>{{ profile.shortName }}</strong>, a {{ profile.role }} who builds Spring Boot
@@ -18,9 +15,13 @@
     </p>
 
     <div class="hero-cta">
-      <a class="cta cta-primary" routerLink="/connect" (click)="scrollToSection('connect')">
-        Get in touch <span aria-hidden="true">↗</span>
+      <a class="cta cta-primary" routerLink="/work" (click)="scrollToSection('work')">
+        See my projects <span aria-hidden="true">↓</span>
       </a>
+      <a class="cta" [href]="profile.links.github" target="_blank" rel="noopener noreferrer">
+        GitHub <span aria-hidden="true">↗</span>
+      </a>
+      <a class="cta" routerLink="/connect" (click)="scrollToSection('connect')">Get in touch</a>
     </div>
 
     <nav class="hero-links" aria-label="Jump to section">

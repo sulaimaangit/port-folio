@@ -25,8 +25,8 @@ describe('App', () => {
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('h1')?.textContent).toContain('Building reliable software');
-    expect(compiled.querySelector('h1 .cursor')).toBeTruthy();
-    expect(compiled.querySelector('.cta-primary')?.textContent).toContain('Get in touch');
+    expect(compiled.querySelector('.cta-primary')?.textContent).toContain('See my projects');
+    expect(compiled.querySelector('.hero-cta')?.textContent).toContain('Get in touch');
     expect(compiled.querySelectorAll('.stat').length).toBe(4);
     expect(compiled.querySelector('.status')?.textContent).toContain('Open to new opportunities');
   });
@@ -36,6 +36,12 @@ describe('App', () => {
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelectorAll('h1').length).toBe(1);
-    expect(compiled.querySelectorAll('.reveal').length).toBe(5);
+    expect([...compiled.querySelectorAll('h2')].map((h2) => h2.textContent)).toEqual([
+      'Overview',
+      'Skills',
+      'Journey',
+      'Work',
+      'Connect',
+    ]);
   });
 });

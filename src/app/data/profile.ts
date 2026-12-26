@@ -36,15 +36,21 @@ export interface JourneyEntry {
   details: string[];
 }
 
+/** The animated drawings in components/project-visual. */
+export type ProjectVisual = 'gitops' | 'observability' | 'shortener' | 'notifications' | 'wallet';
+
 export interface Project {
   id: string;
   title: string;
-  caption: [string, string];
   summary: string;
   problem: string;
-  role: string;
+  role?: string;
   highlights: string[];
   stack: string[];
+  /** Projects with a drawing are shown large, the others under "More projects". */
+  visual?: ProjectVisual;
+  /** Only numbers that were measured and are explained in the project's README. */
+  results?: Stat[];
   /** Optional tag next to the title, e.g. 'In development'. */
   status?: string;
   repoUrl?: string;
@@ -156,9 +162,154 @@ export const journey: JourneyEntry[] = [
 
 export const projects: Project[] = [
   {
+    id: 'gitops-kubernetes',
+    title: 'GitOps on Kubernetes',
+    visual: 'gitops',
+    summary:
+      'A service that reaches its Kubernetes cluster only through git. A push is tested, scanned, published and rolled out, and nobody runs kubectl.',
+    problem:
+      'Deployments done by hand are hard to repeat, and nobody can say for sure what is running or who changed it.',
+    results: [
+      { value: '0 of 34,000', label: 'requests failed during 3 updates' },
+      { value: '79 s', label: 'to roll back with git revert' },
+      { value: '32 s', label: 'to go from 2 to 4 pods under load' },
+    ],
+    highlights: [
+      'Argo CD pulls every change from git, so GitHub holds no key to the cluster.',
+      'The security scan runs before publishing. It stopped the very first build, with 19 serious findings.',
+      'A production release is a one-line change in git, and a rollback is a git revert.',
+      'A load test showed that busy pods were taken for dead ones. Health checks now have their own port.',
+    ],
+    stack: ['Kubernetes', 'Helm', 'Argo CD', 'GitHub Actions', 'Docker', 'Trivy', 'Spring Boot'],
+    repoUrl: 'https://github.com/sulaimaangit/gitops-kubernetes',
+  },
+  {
+    id: 'observability-stack',
+    title: 'Observability Stack',
+    visual: 'observability',
+    summary:
+      'Two services with metrics, logs, traces, SLOs and alerts. A switch breaks one of them on purpose, so you can follow the alert to the cause.',
+    problem:
+      'When something breaks in production, the team should hear it from an alert and not from a customer, and then find the cause quickly.',
+    results: [
+      { value: '2 min 5 s', label: 'from fault to alert email' },
+      { value: '19 ms', label: 'median time to place an order' },
+      { value: '1.5 GB', label: 'of memory for the whole stack' },
+    ],
+    highlights: [
+      'Alerts follow what customers notice: failed orders and slow orders, measured against an SLO.',
+      'Each alert checks a long and a short window, so it ignores blips and clears soon after a fix.',
+      'The alert rules have their own tests, which feed them made-up traffic.',
+      'Includes a runbook and an incident report of a real run.',
+    ],
+    stack: ['Prometheus', 'Grafana', 'Loki', 'Tempo', 'Alertmanager', 'k6', 'Spring Boot', 'Docker'],
+    repoUrl: 'https://github.com/sulaimaangit/observability-stack',
+  },
+  {
+    id: 'url-shortener',
+    title: 'URL Shortener',
+    visual: 'shortener',
+    summary:
+      'Two app instances behind Nginx share one rate limit through Redis. When Redis goes down, redirects keep working.',
+    problem:
+      'A cache and a rate limiter should protect a service. They should not become a new way for it to fail.',
+    results: [
+      { value: '7,798/s', label: 'redirects on one PC' },
+      { value: '0 of 20,001', label: 'failed when Redis was stopped mid-run' },
+      { value: '1.6 ms', label: 'median redirect' },
+    ],
+    highlights: [
+      'The rate limit is a token bucket in one Lua script, so two instances never both take the last token.',
+      'Stopping Redis revealed redirects that took 4 to 5 seconds. A background check now keeps them fast.',
+      'Clicks are counted in batches, so a popular link does not become a queue for one database row.',
+      'Only http and https addresses are accepted, and look-alike addresses with a user name are refused.',
+    ],
+    stack: ['Java', 'Spring Boot', 'Redis', 'Lua', 'PostgreSQL', 'Nginx', 'Docker', 'k6'],
+    repoUrl: 'https://github.com/sulaimaangit/url-shortener',
+  },
+  {
+    id: 'notification-service',
+    title: 'Notification Service',
+    visual: 'notifications',
+    summary:
+      'Turns events into emails and does not lose any, even when the service, Kafka or the mail server is killed halfway.',
+    problem:
+      'An order confirmation that never arrives is a support call. One that arrives five times is embarrassing.',
+    results: [
+      { value: '0', label: 'events lost in 3 crash tests' },
+      { value: '3', label: 'duplicate emails for 3,000 events' },
+      { value: '50 → 1', label: 'copies of an event, one email' },
+    ],
+    highlights: [
+      'Events are saved with an outbox row in one transaction, so nothing gets lost between the database and Kafka.',
+      'A failed email moves to a retry topic and does not hold up the ones behind it.',
+      'After the last attempt it goes to a dead-letter topic and can be replayed with one request.',
+      'The README explains when a duplicate can still happen, and why no design avoids it completely.',
+    ],
+    stack: ['Java', 'Spring Boot', 'Kafka', 'PostgreSQL', 'Docker', 'Testcontainers'],
+    repoUrl: 'https://github.com/sulaimaangit/notification-service',
+  },
+  {
+    id: 'wallet-service',
+    title: 'Wallet Service',
+    visual: 'wallet',
+    summary:
+      'Moves money between accounts with a double-entry ledger. A repeated request never pays twice, and no balance drops below zero.',
+    problem:
+      'With money, two requests at the same moment or one impatient second click must never change the total.',
+    results: [
+      { value: '1,234/s', label: 'transfers on one PC' },
+      { value: '67,406', label: 'transactions that add up to exactly 0' },
+      { value: '0', label: 'accounts that differ from the ledger' },
+    ],
+    highlights: [
+      'Every transfer writes two entries that cancel out, and the database itself refuses anything else.',
+      'Accounts are always locked in the same order, so transfers in opposite directions cannot deadlock.',
+      'An idempotency key makes a repeated request return the original receipt.',
+      'The load test sends one request in ten twice and checks the ledger afterwards.',
+    ],
+    stack: ['Java', 'Spring Boot', 'Spring Security', 'PostgreSQL', 'Flyway', 'Docker', 'k6'],
+    repoUrl: 'https://github.com/sulaimaangit/wallet-service',
+  },
+  {
+    id: 'rigforge',
+    title: 'RigForge',
+    status: 'In development',
+    summary:
+      'An online shop for PC parts, built as Spring Boot microservices with an Angular storefront.',
+    problem:
+      'A shopping flow touches many concerns (accounts, catalog, checkout, orders) that become hard to change and scale when they live in one codebase.',
+    role: 'Designed and built the Spring Boot services and the Angular frontend that consumes them.',
+    highlights: [
+      'A gateway and separate services for accounts, catalog and orders, each with its own database.',
+      'Checkout is a saga over Kafka that reserves stock, takes the payment and confirms the order.',
+      'Login with rotating refresh tokens, Google sign-in and email verification.',
+      'Payments run through Stripe in test mode, or through a built-in stand-in.',
+    ],
+    stack: ['Java', 'Spring Boot', 'Microservices', 'Kafka', 'PostgreSQL', 'Angular', 'Docker'],
+    repoUrl: 'https://github.com/sulaimaangit/e_commerce_application',
+  },
+  {
+    id: 'ipl-auction',
+    title: 'IPL Auction Website',
+    status: 'In development',
+    summary:
+      'A cricket player auction with live bidding, from the player list to the final squads.',
+    problem:
+      'An auction organizer has to keep track of every team, every player, and who has been sold to whom, all in one place.',
+    role: 'Built the Spring Boot backend and the Angular frontend as a single monolithic application.',
+    highlights: [
+      'Live bidding with a 60-second clock, which a late bid extends.',
+      'Budgets and squad limits are enforced: at most 25 players, 8 of them from overseas.',
+      'Separate rights for bidders, organizers and admins.',
+      'The backend tests run against a real PostgreSQL on every push.',
+    ],
+    stack: ['Java', 'Spring Boot', 'Angular', 'TypeScript', 'PostgreSQL', 'Docker'],
+    repoUrl: 'https://github.com/sulaimaangit/ipl-auction-platform',
+  },
+  {
     id: 'cloud-delivery',
     title: 'Cloud Delivery & Operations',
-    caption: ['CLOUD', 'DELIVERY'],
     status: 'In development',
     summary:
       'Spring Boot applications deployed to AWS with scoped IAM roles, CI/CD pipelines, and monitoring.',
@@ -172,42 +323,6 @@ export const projects: Project[] = [
       'Monitored application health and traced production incidents to their root cause.',
     ],
     stack: ['AWS', 'IAM', 'CI/CD', 'Linux', 'Spring Boot', 'Angular'],
-  },
-  {
-    id: 'rigforge',
-    title: 'RigForge',
-    caption: ['RIG', 'FORGE'],
-    status: 'In development',
-    summary:
-      'An e-commerce platform built as Spring Boot microservices, with an Angular storefront for catalog, cart, checkout, and order tracking.',
-    problem:
-      'A shopping flow touches many concerns (catalog, cart, checkout, orders) that become hard to change and scale when they live in one codebase.',
-    role: 'Designed and built the Spring Boot services and the Angular frontend that consumes them.',
-    highlights: [
-      'Split the domain into independent services for catalog, cart, checkout, and order tracking.',
-      'Exposed each service through REST APIs consumed by a responsive Angular UI.',
-      'Implemented full CRUD flows backed by Spring-based data access and SQL.',
-      'Prepared the services for cloud deployment on AWS.',
-    ],
-    stack: ['Java', 'Spring Boot', 'Microservices', 'Angular', 'TypeScript', 'SQL', 'AWS'],
-  },
-  {
-    id: 'ipl-auction',
-    title: 'IPL Auction Website',
-    caption: ['IPL', 'AUCTION'],
-    status: 'In development',
-    summary:
-      'A monolithic Spring Boot and Angular web app for running a cricket player auction, from the player list to the final squads.',
-    problem:
-      'An auction organizer has to keep track of every team, every player, and who has been sold to whom, all in one place.',
-    role: 'Built the Spring Boot backend and the Angular frontend as a single monolithic application.',
-    highlights: [
-      'Admin screen to add, edit, and delete teams and players, with a category and price for each player.',
-      'Organizer screen to filter unsold players by category, assign them to teams, and release them again.',
-      'Sold and unsold status and team squads kept in MySQL through Spring Data JPA.',
-      'Planned next: secure role-based login, team budget limits, and live bidding.',
-    ],
-    stack: ['Java', 'Spring Boot', 'Angular', 'TypeScript', 'REST APIs', 'MySQL'],
   },
 ];
 
@@ -224,6 +339,11 @@ export const skillGroups: SkillGroup[] = [
     items: ['Java', 'Spring Boot', 'Microservices', 'REST APIs', 'MySQL & PostgreSQL', 'SQL Server (SSMS)'],
   },
   { id: 'frontend', label: 'Frontend', items: ['Angular', 'TypeScript', 'HTML & CSS'] },
+  {
+    id: 'projects',
+    label: 'Used in my projects',
+    items: ['Kubernetes', 'Helm', 'Argo CD', 'GitHub Actions', 'Prometheus & Grafana', 'Kafka', 'Redis', 'Nginx', 'k6 load tests', 'Testcontainers'],
+  },
 ];
 
 export const achievements: string[] = [

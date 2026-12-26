@@ -16,19 +16,6 @@
   min-width: 0;
 }
 
-.about-copy h2 {
-  margin: 0;
-  font-size: clamp(34px, 4.5vw, 60px);
-  line-height: 1.08;
-  letter-spacing: -0.07em;
-  font-weight: 600;
-  text-wrap: balance;
-}
-
-.about-copy h2 span {
-  color: var(--heading-soft);
-}
-
 .about-copy > p {
   max-width: 620px;
   margin: 22px 0 0;
@@ -97,10 +84,6 @@
     gap: 40px;
   }
 
-  .about-copy h2 {
-    font-size: clamp(38px, 7vw, 58px);
-  }
-
   .about-terminal {
     position: static;
   }
@@ -113,10 +96,6 @@
 
   .about-inner {
     gap: 30px;
-  }
-
-  .about-copy h2 {
-    font-size: clamp(31px, 9.5vw, 44px);
   }
 
   .about-copy > p {
