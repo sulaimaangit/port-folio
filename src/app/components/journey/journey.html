@@ -1,9 +1,7 @@
 <section class="journey-section section-wrap">
-  <div class="journey-heading">
-    <div>
-      <h2 appScramble>Learning, building,<br /><span>moving forward.</span></h2>
-    </div>
-  </div>
+  <header class="section-heading">
+    <h2 class="section-title">Journey</h2>
+  </header>
   <div class="timeline" aria-label="Education and experience timeline">
     @for (entry of entries; track entry.id; let first = $first) {
       <article class="timeline-entry" [class.is-current]="first">

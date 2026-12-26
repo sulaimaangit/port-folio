@@ -1,0 +1,71 @@
+<svg viewBox="0 0 480 220" preserveAspectRatio="xMidYMid meet" focusable="false">
+  @switch (visual()) {
+    @case ('gitops') {
+      <path class="wire" d="M108 88H136M228 88H256M348 88H376" />
+      <path class="wire is-dashed" d="M420 150V190H62V110" />
+      <text class="note" x="241" y="182">Argo CD pulls every change</text>
+      <circle class="packet gitops-packet" r="5" />
+      <g class="node"><rect x="16" y="66" width="92" height="44" /><text x="62" y="92">git push</text></g>
+      <g class="node"><rect x="136" y="66" width="92" height="44" /><text x="182" y="92">CI checks</text></g>
+      <g class="node"><rect x="256" y="66" width="92" height="44" /><text x="302" y="92">registry</text></g>
+      <g class="node"><rect x="376" y="26" width="88" height="124" /><text x="420" y="46">cluster</text></g>
+      <rect class="pod" x="390" y="60" width="26" height="26" />
+      <rect class="pod" x="424" y="60" width="26" height="26" />
+      <rect class="pod" x="390" y="98" width="26" height="26" />
+      <rect class="pod" x="424" y="98" width="26" height="26" />
+    }
+    @case ('observability') {
+      <path class="grid" d="M20 40H460M20 80H460M20 120H460" />
+      <path class="threshold" d="M20 78H460" />
+      <text class="note is-start" x="22" y="70">SLO</text>
+      <path
+        class="latency"
+        pathLength="1"
+        d="M20 128L52 122L84 130L116 124L148 129L180 123L206 127L236 44L262 34L290 40L318 36L346 124L378 129L410 123L460 127"
+      />
+      <circle class="alert-ring" cx="236" cy="44" r="7" />
+      <circle class="alert-dot" cx="236" cy="44" r="5" />
+      <text class="alert-label" x="222" y="48">alert</text>
+      <g class="node signal"><rect x="64" y="164" width="100" height="34" /><text x="114" y="185">metrics</text></g>
+      <g class="node signal"><rect x="190" y="164" width="100" height="34" /><text x="240" y="185">traces</text></g>
+      <g class="node signal"><rect x="316" y="164" width="100" height="34" /><text x="366" y="185">logs</text></g>
+      <path class="wire" d="M164 181H190M290 181H316" />
+    }
+    @case ('shortener') {
+      <path class="wire" d="M100 110H134" />
+      <path class="wire" d="M218 110C240 110 230 54 252 54M218 110C240 110 230 166 252 166" />
+      <path class="wire" d="M336 54C362 54 354 110 380 110M336 166C362 166 354 110 380 110" />
+      <circle class="packet shortener-packet" r="5" />
+      <circle class="packet shortener-packet is-second" r="5" />
+      <g class="node"><rect x="16" y="88" width="84" height="44" /><text x="58" y="114">/hello</text></g>
+      <g class="node"><rect x="134" y="88" width="84" height="44" /><text x="176" y="114">Nginx</text></g>
+      <g class="node"><rect x="252" y="32" width="84" height="44" /><text x="294" y="58">app 1</text></g>
+      <g class="node"><rect x="252" y="144" width="84" height="44" /><text x="294" y="170">app 2</text></g>
+      <g class="node"><rect x="380" y="88" width="84" height="44" /><text x="422" y="114">Redis</text></g>
+      <text class="note" x="422" y="152">one shared limit</text>
+    }
+    @case ('notifications') {
+      <path class="wire" d="M100 76H132M216 76H264M348 76H380" />
+      <path class="wire is-dashed" d="M306 98V160H174V98" />
+      <text class="note" x="240" y="152">retry, then replay</text>
+      <circle class="packet notify-packet" r="5" />
+      <circle class="packet notify-packet is-retried" r="5" />
+      <g class="node"><rect x="16" y="54" width="84" height="44" /><text x="58" y="80">event</text></g>
+      <g class="node"><rect x="132" y="54" width="84" height="44" /><text x="174" y="80">Kafka</text></g>
+      <g class="node"><rect x="264" y="54" width="84" height="44" /><text x="306" y="80">worker</text></g>
+      <g class="node"><rect x="380" y="54" width="84" height="44" /></g>
+      <path class="envelope" d="M404 64H440V88H404ZM404 64L422 78L440 64" />
+    }
+    @case ('wallet') {
+      <path class="wire" d="M210 46H270" />
+      <circle class="packet wallet-packet" r="5" />
+      <g class="node"><rect x="50" y="24" width="160" height="44" /><text x="130" y="50">Main</text></g>
+      <g class="node"><rect x="270" y="24" width="160" height="44" /><text x="350" y="50">Savings</text></g>
+      <path class="grid" d="M50 100H210M270 100H430M50 130H210M270 130H430M50 160H210M270 160H430" />
+      <g class="entry"><text class="debit" x="196" y="93">−₹300</text><text class="credit" x="416" y="93">+₹300</text></g>
+      <g class="entry"><text class="debit" x="196" y="123">−₹120</text><text class="credit" x="416" y="123">+₹120</text></g>
+      <g class="entry"><text class="debit" x="196" y="153">−₹75</text><text class="credit" x="416" y="153">+₹75</text></g>
+      <text class="balance" x="240" y="194">every entry has a twin: total ₹0</text>
+    }
+  }
+</svg>

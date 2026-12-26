@@ -1,4 +1,4 @@
-import { buildStats, yearsSince } from './profile';
+import { buildStats, projects, yearsSince } from './profile';
 
 describe('profile data', () => {
   it('computes experience in half-year steps', () => {
@@ -15,5 +15,13 @@ describe('profile data', () => {
     expect(stats[1]).toEqual({ value: '50+', label: 'Production deployments' });
     expect(stats[2]).toEqual({ value: '75+', label: 'Incidents resolved' });
     expect(Number(stats[3].value)).toBeGreaterThan(0);
+  });
+
+  it('gives every repository an address on the right GitHub account', () => {
+    for (const { repoUrl } of projects) {
+      if (repoUrl) {
+        expect(repoUrl).toMatch(/^https:\/\/github\.com\/sulaimaangit\/[\w-]+$/);
+      }
+    }
   });
 });

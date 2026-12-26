@@ -1,0 +1,313 @@
+:host {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+
+.card {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: rgba(4, 16, 9, 0.92);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+/* A soft light that follows the pointer (see SpotlightDirective). */
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    460px circle at var(--pointer-x, 50%) var(--pointer-y, 0px),
+    rgba(0, 255, 65, 0.11),
+    transparent 70%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s;
+}
+
+.card:hover,
+.card:focus-within,
+:host(.is-open) .card {
+  border-color: rgba(0, 255, 65, 0.55);
+  box-shadow: 0 18px 50px -28px rgba(0, 255, 65, 0.45);
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.stage {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(circle at 50% 40%, rgba(0, 255, 65, 0.07), transparent 65%),
+    var(--paper);
+}
+
+.stage app-project-visual {
+  aspect-ratio: 480 / 220;
+}
+
+.body {
+  position: relative;
+  padding: 22px 24px 24px;
+}
+
+h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin: 0;
+  color: var(--ink);
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.project-status {
+  padding: 2px 7px;
+  border: 1px dashed var(--accent-soft);
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 0.02em;
+}
+
+.summary {
+  margin: 10px 0 0;
+  color: var(--text-soft);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.results {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 20px 0 0;
+  padding: 16px 0;
+  border-block: 1px solid var(--line);
+}
+
+.results div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.results dd {
+  color: var(--accent);
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.results dt {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stack li {
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  color: var(--text-soft);
+  font-size: 11px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  margin-top: 22px;
+}
+
+.code-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 42px;
+  padding: 0 15px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 500;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.code-link:hover,
+.code-link:focus-visible {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.arrow {
+  transition: transform 0.25s;
+}
+
+.code-link:hover .arrow {
+  transform: translate(2px, -2px);
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 42px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--text-soft);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.toggle:hover {
+  color: var(--accent);
+}
+
+/* A plus whose upright bar folds away. */
+.sign {
+  position: relative;
+  width: 11px;
+  height: 11px;
+}
+
+.sign::before,
+.sign::after {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 0;
+  width: 11px;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform 0.3s;
+}
+
+.sign::after {
+  transform: rotate(90deg);
+}
+
+:host(.is-open) .sign::after {
+  transform: rotate(0deg);
+}
+
+/* Animates to the height of its content, whatever that is. */
+.details {
+  position: relative;
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+:host(.is-open) .details {
+  grid-template-rows: 1fr;
+}
+
+.details-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.details-content {
+  padding: 20px 24px 24px;
+  border-top: 1px solid var(--line);
+  color: var(--text-soft);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+h4 {
+  margin: 0 0 4px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.details p {
+  margin: 0 0 16px;
+}
+
+.details ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 18px;
+}
+
+.details li::marker {
+  color: var(--accent);
+}
+
+/* The first project gets the full width, with the drawing beside the text. */
+@media (min-width: 900px) {
+  :host(.is-wide) .card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+  }
+
+  :host(.is-wide) .stage {
+    display: grid;
+    align-items: center;
+    border-right: 1px solid var(--line);
+    border-bottom: 0;
+  }
+
+  :host(.is-wide) .body {
+    padding: 30px 32px 32px;
+  }
+
+  :host(.is-wide) .details {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 480px) {
+  .stage {
+    padding: 10px 6px;
+  }
+
+  .body {
+    padding: 20px 18px 22px;
+  }
+
+  .results {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .results div {
+    flex-direction: row-reverse;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  .results dd {
+    flex: 0 0 104px;
+    font-size: 15px;
+  }
+
+  .results dt {
+    flex: 1;
+  }
+
+  .details-content {
+    padding: 18px 18px 22px;
+  }
+}

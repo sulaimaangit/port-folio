@@ -18,6 +18,12 @@ npm start
 
 Open `http://localhost:4200/` in your browser. Angular CLI serves the site and reloads it when source files change.
 
+## Change the content
+
+Most text, and every project, lives in `src/app/data/profile.ts`. A project with a `visual` is shown large, with an animated drawing from `src/app/components/project-visual`. The others appear under "More projects". Set `repoUrl` to show the GitHub button.
+
+Run the tests with `npm test`.
+
 ## Production build
 
 ```powershell

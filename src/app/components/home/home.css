@@ -58,7 +58,7 @@
 
 .hero h1 {
   margin: 0 0 24px;
-  font-size: clamp(40px, 6.2vw, 82px);
+  font-size: clamp(38px, 5.4vw, 76px);
   font-weight: 600;
   line-height: 1.02;
   letter-spacing: -0.075em;
@@ -67,21 +67,6 @@
 .hero h1 span {
   color: var(--heading-soft);
   text-shadow: 0 0 18px rgba(0, 255, 65, 0.35);
-}
-
-.hero h1 .cursor {
-  display: inline-block;
-  width: 0.45em;
-  height: 0.85em;
-  margin-left: 0.08em;
-  vertical-align: -0.06em;
-  background: var(--accent);
-  box-shadow: 0 0 14px rgba(0, 255, 65, 0.5);
-  animation: blink 1s steps(2, start) infinite;
-}
-
-@keyframes blink {
-  to { visibility: hidden; }
 }
 
 .intro {
@@ -222,11 +207,5 @@
 
   .stat {
     padding: 14px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero h1 .cursor {
-    animation: none;
   }
 }

@@ -55,13 +55,12 @@ function buildHome(): DirNode {
       '## Problem',
       project.problem,
       '',
-      '## My role',
-      project.role,
-      '',
+      ...(project.role ? ['## My role', project.role, ''] : []),
       '## Highlights',
       ...project.highlights.map((item) => `- ${item}`),
       '',
       `stack: ${project.stack.join(' · ')}`,
+      ...(project.repoUrl ? [`code:  ${project.repoUrl}`] : []),
     ]);
   }
 
