@@ -1,12 +1,25 @@
 section {
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-  align-items: start;
+  align-items: center;
   gap: 40px clamp(32px, 5vw, 64px);
 }
 
 .contact-text {
   min-width: 0;
+}
+
+.contact-visual {
+  padding: 28px 20px;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(circle at 50% 45%, rgba(0, 255, 65, 0.07), transparent 65%),
+    var(--paper);
+}
+
+.contact-visual app-project-visual {
+  max-width: 480px;
+  margin: 0 auto;
 }
 
 .contact-intro {

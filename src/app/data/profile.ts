@@ -27,10 +27,6 @@ export interface Profile {
   domains: string;
   lookingFor: string;
   learning: string;
-  /** Shown in the availability card. Null hides the line. */
-  noticePeriod: string | null;
-  workMode: string | null;
-  timeZone: string;
   /** File in public/, e.g. 'Resume.pdf'. Null hides the download button. */
   resume: string | null;
 }
@@ -102,9 +98,6 @@ export const profile: Profile = {
   domains: 'Retail & Banking',
   lookingFor: 'DevOps Engineer Roles',
   learning: 'AWS Certification · Networking',
-  noticePeriod: '30 Days',
-  workMode: 'Remote or Hybrid',
-  timeZone: 'Asia/Kolkata',
   resume: 'Muhammad-Sulaimaan-Resume.pdf',
 };
 

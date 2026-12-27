@@ -4,9 +4,18 @@
   scroll-margin-top: 68px;
 }
 
+/* Sets the closing section apart from the project cards. */
+#contact {
+  margin-top: 64px;
+}
+
 @media (max-width: 760px) {
   .page-section {
     padding: 34px 0;
+  }
+
+  #contact {
+    margin-top: 44px;
   }
 }
 
