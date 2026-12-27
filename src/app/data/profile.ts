@@ -349,9 +349,7 @@ export const skillGroups: SkillGroup[] = [
  * Example:
  *   { name: 'AWS Certified Cloud Practitioner', issuer: 'Amazon Web Services', year: '2025', url: 'https://...' },
  */
-export const certifications: Certification[] = [
-  { name: 'Certified Ethical Hacker (CEH)', issuer: 'EC-Council', year: '2024' },
-];
+export const certifications: Certification[] = [];
 
 /** Whole and half years since `start` (YYYY-MM), e.g. 2.5. */
 export function yearsSince(start: string, now: Date = new Date()): number {
