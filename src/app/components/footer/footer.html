@@ -7,9 +7,6 @@
       >
     }
     <p class="made">© {{ year }} · Built with Angular, tested and deployed by GitHub Actions</p>
-    <p class="links">
-      <a [href]="profile.links.source" target="_blank" rel="noopener noreferrer">View Source ↗</a>
-      <a routerLink="/" (click)="scrollToSection('home')">Back to Top ↑</a>
-    </p>
+    <a class="source" [href]="profile.links.source" target="_blank" rel="noopener noreferrer">View Source ↗</a>
   </div>
 </footer>
