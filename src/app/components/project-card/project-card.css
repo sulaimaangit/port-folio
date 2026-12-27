@@ -164,14 +164,6 @@ h3 {
   color: var(--accent-foreground);
 }
 
-.arrow {
-  transition: transform 0.25s;
-}
-
-.code-link:hover .arrow {
-  transform: translate(2px, -2px);
-}
-
 .toggle {
   display: inline-flex;
   align-items: center;

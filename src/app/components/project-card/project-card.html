@@ -38,13 +38,11 @@
             />
           </svg>
           View Code<span class="visually-hidden"> of {{ project().title }} on GitHub</span>
-          <span class="arrow" aria-hidden="true">↗</span>
         </a>
       }
       @if (project().liveUrl) {
         <a class="code-link" [href]="project().liveUrl" target="_blank" rel="noopener noreferrer">
           Live<span class="visually-hidden"> version of {{ project().title }}</span>
-          <span class="arrow" aria-hidden="true">↗</span>
         </a>
       }
       <button
