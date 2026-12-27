@@ -31,7 +31,7 @@ export interface Profile {
   noticePeriod: string | null;
   workMode: string | null;
   timeZone: string;
-  /** File in public/, e.g. 'Sulaimaan-Resume.pdf'. Null hides the download button. */
+  /** File in public/, e.g. 'Resume.pdf'. Null hides the download button. */
   resume: string | null;
 }
 
@@ -105,7 +105,7 @@ export const profile: Profile = {
   noticePeriod: '30 Days',
   workMode: 'Remote or Hybrid',
   timeZone: 'Asia/Kolkata',
-  resume: null,
+  resume: 'Muhammad-Sulaimaan-Resume.pdf',
 };
 
 /** Quick facts shown in the About section, in display order. */
