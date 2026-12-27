@@ -27,8 +27,14 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
+      - name: Run tests
+        run: npm test -- --watch=false
+      # The footer shows which version is live and when it was built.
       - name: Build site
-        run: npm run build -- --base-href /port-folio/
+        run: >
+          npm run build -- --base-href /port-folio/
+          --define "BUILD_VERSION='${GITHUB_SHA::7}'"
+          --define "BUILD_DATE='$(TZ=Asia/Kolkata date '+%-d %b %Y')'"
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

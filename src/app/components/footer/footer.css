@@ -3,15 +3,50 @@ footer {
   border-top: 1px solid var(--line);
   color: var(--muted);
   font-size: 12px;
-  line-height: 1.6;
+  line-height: 20px;
 }
 
 footer div {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 6px 24px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px 12px;
   padding: 20px 0;
+}
+
+p {
+  margin: 0;
+}
+
+.owner strong {
+  margin-right: 12px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.release,
+.links {
+  justify-self: end;
+}
+
+.release::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 6px var(--accent);
+}
+
+.made {
+  grid-column: 1;
+}
+
+.links {
+  display: flex;
+  gap: 22px;
 }
 
 a {
@@ -25,8 +60,19 @@ a:hover {
 
 @media (max-width: 760px) {
   footer div {
-    flex-direction: column;
-    align-items: center;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
     text-align: center;
+  }
+
+  .owner strong,
+  .owner span {
+    display: block;
+    margin: 0;
+  }
+
+  .release,
+  .links {
+    justify-self: center;
   }
 }

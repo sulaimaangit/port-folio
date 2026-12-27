@@ -3,10 +3,10 @@ import { LAND, NORTHERNMOST, STEP } from './land';
 
 const RADIANS = Math.PI / 180;
 const TILT = 16 * RADIANS;
-const DEGREES_PER_SECOND = 5;
+/** How far the globe swings to each side of Chennai, and how long it takes there and back. */
+const SWING_DEGREES = 36;
+const SWING_SECONDS = 40;
 const FRAME_MS = 1000 / 30;
-/** Where the light starts: left of the middle, so it crosses the visible side first. */
-const START = -38;
 const SHADES = 5;
 
 interface Spot {
@@ -41,8 +41,8 @@ export function project({ longitude, sin, cos }: Spot, turn: number) {
 }
 
 /**
- * A slowly turning globe of dots with a light on Chennai. It only turns while it is on screen, and
- * stands still with Chennai in front for visitors who prefer reduced motion.
+ * A globe of dots that swings gently around a light on Chennai. It only moves while it is on
+ * screen, and stands still with Chennai in front for visitors who prefer reduced motion.
  */
 @Component({
   selector: 'app-globe',
@@ -100,7 +100,8 @@ export class GlobeComponent implements AfterViewInit, OnDestroy {
     }
     this.drawn = now;
     const seconds = Math.max(0, now - this.started) / 1000;
-    this.draw(START - CHENNAI.longitude + seconds * DEGREES_PER_SECOND, (seconds % 4) / 4);
+    const swing = SWING_DEGREES * Math.cos((2 * Math.PI * seconds) / SWING_SECONDS);
+    this.draw(-CHENNAI.longitude - swing, (seconds % 4) / 4);
   };
 
   /** `degrees` turns the globe, `pulse` runs from 0 to 1 while the ring around the light grows. */

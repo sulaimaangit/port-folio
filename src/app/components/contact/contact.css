@@ -126,6 +126,17 @@ section {
   opacity: 0.55;
 }
 
+/* Low laptop screens: keep the section and the footer on one screen. */
+@media (max-height: 700px) and (min-width: 901px) {
+  .contact-choices {
+    margin: 20px 0;
+  }
+
+  .social-links {
+    margin-top: 24px;
+  }
+}
+
 @media (max-width: 900px) {
   section {
     grid-template-columns: minmax(0, 1fr);

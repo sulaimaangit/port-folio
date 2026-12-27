@@ -36,7 +36,7 @@ The built static site is written to `dist/`.
 
 ## Automatic hosting
 
-The GitHub Actions workflow in `.github/workflows/deploy-pages.yml` builds and deploys the site to GitHub Pages whenever a commit is pushed to `main`. After the first workflow run, the site is available at:
+The GitHub Actions workflow in `.github/workflows/deploy-pages.yml` tests, builds, and deploys the site to GitHub Pages whenever a commit is pushed to `main`. If a test fails, the old version stays online. The footer shows the commit and date of the live version. After the first workflow run, the site is available at:
 
 <https://sulaimaangit.github.io/port-folio/>
 

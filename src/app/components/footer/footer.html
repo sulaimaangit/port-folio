@@ -1,7 +1,15 @@
 <footer>
   <div class="section-wrap">
-    <span>© {{ year }} {{ profile.name }}</span>
-    <span>Built with Angular, deployed with GitHub Actions</span>
-    <a [href]="profile.links.source" target="_blank" rel="noopener noreferrer">View Source ↗</a>
+    <p class="owner"><strong>{{ profile.name }}</strong> <span>{{ profile.role }}</span></p>
+    @if (version) {
+      <a class="release" [href]="profile.links.source + '/actions'" target="_blank" rel="noopener noreferrer"
+        >Live Version {{ version }} · {{ released }}</a
+      >
+    }
+    <p class="made">© {{ year }} · Built with Angular, tested and deployed by GitHub Actions</p>
+    <p class="links">
+      <a [href]="profile.links.source" target="_blank" rel="noopener noreferrer">View Source ↗</a>
+      <a routerLink="/" (click)="scrollToSection('home')">Back to Top ↑</a>
+    </p>
   </div>
 </footer>
