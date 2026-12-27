@@ -82,12 +82,6 @@ section {
   overflow-wrap: anywhere;
 }
 
-.contact-email span {
-  font-size: 16px;
-  color: var(--accent);
-  margin-left: 12px;
-}
-
 .email-row {
   display: flex;
   flex-wrap: wrap;
