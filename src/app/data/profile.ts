@@ -105,8 +105,8 @@ export const overviewFacts: { label: string; value: string }[] = [
 ];
 
 /**
- * Rough, honest figures from the LTM role. They feed the Journey points, the
- * Highlights list and the homepage stats, so update them here only.
+ * Rough, honest figures from the LTM role. They feed the Journey points and the
+ * homepage stats, so update them here only.
  */
 export const impact = {
   incidents: '75+',
@@ -327,15 +327,6 @@ export const skillGroups: SkillGroup[] = [
     label: 'Used in My Projects',
     items: ['Kubernetes', 'Helm', 'Argo CD', 'GitHub Actions', 'Prometheus & Grafana', 'Kafka', 'Redis', 'Nginx', 'k6 Load Testing', 'Testcontainers'],
   },
-];
-
-export const achievements: string[] = [
-  `Handled ${impact.deployments} production deployments for an application serving ${impact.users} users.`,
-  'Automated a monitoring alert that notifies the team as soon as database corruption is detected.',
-  `Resolved ${impact.incidents} production incidents as the engineer the team turns to when something breaks.`,
-  'Fixed recurring cloud-uplink outages at a retail store by tracing them to two conflicting networks on one internet connection.',
-  'Traced a failed bill confirmation to a persistent lock that was blocking database inserts, a bug that appeared only under real user load.',
-  'Grew from an intern into a full-time Software Engineer, moving from backend development into deployments and production operations.',
 ];
 
 /**

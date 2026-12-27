@@ -1,4 +1,4 @@
-import { achievements, buildStats, journey, overviewFacts, projects, skillGroups, yearsSince } from './profile';
+import { buildStats, journey, overviewFacts, projects, skillGroups, yearsSince } from './profile';
 
 describe('profile data', () => {
   it('computes experience in half-year steps', () => {
@@ -19,7 +19,6 @@ describe('profile data', () => {
 
   it('starts every label and sentence with a capital, and ends sentences with a full stop', () => {
     const sentences = [
-      ...achievements,
       ...journey.flatMap((entry) => entry.details),
       ...projects.flatMap((project) => [project.summary, project.problem, project.role ?? [], project.highlights].flat()),
     ];

@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { achievements, certifications, skillGroups } from '../../data/profile';
+import { certifications, skillGroups } from '../../data/profile';
 
 @Component({
   selector: 'app-skills',
@@ -8,6 +8,5 @@ import { achievements, certifications, skillGroups } from '../../data/profile';
 })
 export class SkillsComponent {
   readonly skillGroups = skillGroups;
-  readonly achievements = achievements;
   readonly certifications = certifications;
 }

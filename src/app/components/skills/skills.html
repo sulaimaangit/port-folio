@@ -20,32 +20,21 @@
     }
   </div>
 
-  <div class="extras" [class.has-certs]="certifications.length > 0">
-    <article class="extra-block">
-      <h3><span aria-hidden="true">#</span> Highlights</h3>
-      <ul class="achievements">
-        @for (item of achievements; track item) {
-          <li>{{ item }}</li>
+  @if (certifications.length > 0) {
+    <article class="certifications">
+      <h3><span aria-hidden="true">#</span> Certifications</h3>
+      <ul>
+        @for (cert of certifications; track cert.name) {
+          <li>
+            @if (cert.url) {
+              <a [href]="cert.url" target="_blank" rel="noreferrer">{{ cert.name }} ↗</a>
+            } @else {
+              <span>{{ cert.name }}</span>
+            }
+            <small>{{ cert.issuer }} · {{ cert.year }}</small>
+          </li>
         }
       </ul>
     </article>
-
-    @if (certifications.length > 0) {
-      <article class="extra-block">
-        <h3><span aria-hidden="true">#</span> Certifications</h3>
-        <ul class="certs">
-          @for (cert of certifications; track cert.name) {
-            <li>
-              @if (cert.url) {
-                <a [href]="cert.url" target="_blank" rel="noreferrer">{{ cert.name }} ↗</a>
-              } @else {
-                <span>{{ cert.name }}</span>
-              }
-              <small>{{ cert.issuer }} · {{ cert.year }}</small>
-            </li>
-          }
-        </ul>
-      </article>
-    }
-  </div>
+  }
 </section>
