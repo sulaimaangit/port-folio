@@ -1,0 +1,18 @@
+<aside class="card" aria-labelledby="availability-title">
+  <div class="stage"><app-project-visual visual="message" /></div>
+  <div class="body">
+    <h3 id="availability-title">Availability</h3>
+    <dl>
+      @for (fact of facts; track fact.label) {
+        <div>
+          <dt>{{ fact.label }}</dt>
+          <dd>{{ fact.value }}</dd>
+        </div>
+      }
+      <div>
+        <dt>My Local Time</dt>
+        <dd class="time">{{ localTime() }} IST</dd>
+      </div>
+    </dl>
+  </div>
+</aside>

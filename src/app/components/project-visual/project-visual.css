@@ -239,6 +239,37 @@ svg {
   95% { stroke: var(--ink); fill: var(--accent-soft); }
 }
 
+/* Contact: a message goes out, and the reply comes back along the lower line. */
+.message-packet {
+  offset-path: path('M68 76H412');
+  animation-name: send-message;
+  animation-duration: 6s;
+}
+
+.message-packet.is-reply {
+  offset-path: path('M412 76V166H68V76');
+  animation-name: send-reply;
+  fill: var(--ink);
+}
+
+/* The envelope lights up when the message reaches it. */
+.envelope.is-message {
+  animation-duration: 6s;
+  animation-delay: -4.4s;
+}
+
+@keyframes send-message {
+  0% { offset-distance: 0%; opacity: 0; }
+  4%, 40% { opacity: 1; }
+  44%, 100% { offset-distance: 100%; opacity: 0; }
+}
+
+@keyframes send-reply {
+  0%, 48% { offset-distance: 0%; opacity: 0; }
+  52%, 92% { opacity: 1; }
+  96%, 100% { offset-distance: 100%; opacity: 0; }
+}
+
 /* Wallet: each transfer writes one line on both sides. */
 .debit,
 .credit {

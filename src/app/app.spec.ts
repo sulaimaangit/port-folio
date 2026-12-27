@@ -12,12 +12,13 @@ describe('App', () => {
     }).compileComponents();
   });
 
-  it('should create the app with a header', async () => {
+  it('should create the app with a header and a footer', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
     expect(fixture.componentInstance).toBeTruthy();
     expect(compiled.querySelector('app-header nav')).toBeTruthy();
+    expect(compiled.querySelector('app-footer')?.textContent).toContain(`© ${new Date().getFullYear()}`);
   });
 
   it('should render the hero heading, status and stats', async () => {

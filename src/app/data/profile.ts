@@ -7,6 +7,8 @@ export interface ProfileLinks {
   linkedin: string;
   github: string;
   calendar: string;
+  /** Code of this website, linked in the footer. */
+  source: string;
 }
 
 export interface Profile {
@@ -25,6 +27,12 @@ export interface Profile {
   domains: string;
   lookingFor: string;
   learning: string;
+  /** Shown in the availability card. Null hides the line. */
+  noticePeriod: string | null;
+  workMode: string | null;
+  timeZone: string;
+  /** File in public/, e.g. 'Sulaimaan-Resume.pdf'. Null hides the download button. */
+  resume: string | null;
 }
 
 export interface ExperienceEntry {
@@ -37,7 +45,7 @@ export interface ExperienceEntry {
 }
 
 /** The animated drawings in components/project-visual. */
-export type ProjectVisual = 'gitops' | 'observability' | 'shortener' | 'notifications' | 'wallet';
+export type ProjectVisual = 'gitops' | 'observability' | 'shortener' | 'notifications' | 'wallet' | 'message';
 
 export interface Project {
   id: string;
@@ -86,6 +94,7 @@ export const profile: Profile = {
     linkedin: 'https://www.linkedin.com/in/muhammadsulaimaan',
     github: 'https://github.com/sulaimaangit',
     calendar: 'https://calendar.app.google/oArVS3S9dbDfCv6Q7',
+    source: 'https://github.com/sulaimaangit/port-folio',
   },
   careerStart: '2024-06',
   availability: 'Open to New Opportunities',
@@ -93,6 +102,10 @@ export const profile: Profile = {
   domains: 'Retail & Banking',
   lookingFor: 'DevOps Engineer Roles',
   learning: 'AWS Certification · Networking',
+  noticePeriod: null,
+  workMode: null,
+  timeZone: 'Asia/Kolkata',
+  resume: null,
 };
 
 /** Quick facts shown in the About section, in display order. */

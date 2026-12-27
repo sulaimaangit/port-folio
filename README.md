@@ -22,6 +22,8 @@ Open `http://localhost:4200/` in your browser. Angular CLI serves the site and r
 
 Most text, and every project, lives in `src/app/data/profile.ts`. A project with a `visual` is shown large, with an animated drawing from `src/app/components/project-visual`. The others appear under "More Projects". Set `repoUrl` to show the GitHub button.
 
+For the resume button in the Contact section, put the PDF in `public/` and enter its name as `resume`. `noticePeriod` and `workMode` add lines to the availability card. Leave them `null` to hide them.
+
 Run the tests with `npm test`.
 
 ## Production build

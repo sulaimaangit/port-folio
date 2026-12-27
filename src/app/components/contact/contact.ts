@@ -1,8 +1,10 @@
 import { Component, signal } from '@angular/core';
 import { profile } from '../../data/profile';
+import { AvailabilityComponent } from '../availability/availability';
 
 @Component({
   selector: 'app-contact',
+  imports: [AvailabilityComponent],
   templateUrl: './contact.html',
   styleUrl: './contact.css',
 })

@@ -56,6 +56,17 @@
       <g class="node"><rect x="380" y="54" width="84" height="44" /></g>
       <path class="envelope" d="M404 64H440V88H404ZM404 64L422 78L440 64" />
     }
+    @case ('message') {
+      <path class="wire" d="M120 76H190M290 76H360" />
+      <path class="wire is-dashed" d="M412 98V166H68V98" />
+      <text class="note" x="240" y="157">The reply comes back</text>
+      <circle class="packet message-packet" r="5" />
+      <circle class="packet message-packet is-reply" r="5" />
+      <g class="node"><rect x="16" y="54" width="104" height="44" /><text x="68" y="81">You</text></g>
+      <g class="node"><rect x="190" y="54" width="100" height="44" /></g>
+      <path class="envelope is-message" d="M222 64H258V88H222ZM222 64L240 78L258 64" />
+      <g class="node"><rect x="360" y="54" width="104" height="44" /><text x="412" y="81">Sulaimaan</text></g>
+    }
     @case ('wallet') {
       <path class="wire" d="M210 46H270" />
       <circle class="packet wallet-packet" r="5" />

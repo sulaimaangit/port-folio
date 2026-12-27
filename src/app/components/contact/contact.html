@@ -1,5 +1,5 @@
-<section class="contact-section">
-  <div class="section-wrap">
+<section class="section-wrap">
+  <div class="contact-text">
     <h2 class="section-title">Contact</h2>
     <p class="contact-intro">
       Whether you have a role to fill or a project to discuss, or you simply want to connect, I'd be
@@ -10,6 +10,9 @@
       <a class="contact-choice" [href]="profile.links.calendar" target="_blank" rel="noreferrer"
         >Schedule a Meeting<span>↗</span></a
       >
+      @if (profile.resume) {
+        <a class="contact-choice" [href]="profile.resume" download>Download Resume<span>↓</span></a>
+      }
     </div>
     <p class="contact-note">Prefer email? Reach me directly:</p>
     <div class="email-row">
@@ -26,4 +29,5 @@
       <a [href]="profile.links.github" target="_blank" rel="noreferrer">GitHub ↗</a>
     </div>
   </div>
+  <app-availability />
 </section>
