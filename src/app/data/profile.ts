@@ -41,7 +41,7 @@ export interface ExperienceEntry {
 }
 
 /** The animated drawings in components/project-visual. */
-export type ProjectVisual = 'gitops' | 'observability' | 'shortener' | 'notifications' | 'wallet' | 'message';
+export type ProjectVisual = 'gitops' | 'observability' | 'shortener' | 'notifications' | 'wallet' | 'waves';
 
 export interface Project {
   id: string;

@@ -74,7 +74,7 @@ svg {
   animation-play-state: paused;
 }
 
-:host(.is-playing) :is(.packet, .pod, .latency, .alert-dot, .alert-ring, .alert-label, .signal rect, .entry, .envelope) {
+:host(.is-playing) :is(.packet, .pod, .latency, .alert-dot, .alert-ring, .alert-label, .signal rect, .entry, .envelope, .wave) {
   animation-play-state: running;
 }
 
@@ -239,35 +239,34 @@ svg {
   95% { stroke: var(--ink); fill: var(--accent-soft); }
 }
 
-/* Contact: a message goes out, and the reply comes back along the lower line. */
-.message-packet {
-  offset-path: path('M68 76H412');
-  animation-name: send-message;
-  animation-duration: 6s;
+/*
+ * Contact: thin lines, held at both ends, swing slowly one after the other. Only the transform
+ * changes, so the graphics card does the work. The bright line never goes flat, because a flat
+ * line would lose its thickness.
+ */
+.wave {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.2;
+  opacity: 0.26;
+  transform-origin: 0 110px;
+  animation: swing 11s ease-in-out infinite alternate paused;
 }
 
-.message-packet.is-reply {
-  offset-path: path('M412 76V166H68V76');
-  animation-name: send-reply;
-  fill: var(--ink);
+.wave.is-bright {
+  stroke-width: 2;
+  opacity: 0.9;
+  animation-name: sway;
 }
 
-/* The envelope lights up when the message reaches it. */
-.envelope.is-message {
-  animation-duration: 6s;
-  animation-delay: -4.4s;
+@keyframes swing {
+  from { transform: scaleY(1); }
+  to { transform: scaleY(-1); }
 }
 
-@keyframes send-message {
-  0% { offset-distance: 0%; opacity: 0; }
-  4%, 40% { opacity: 1; }
-  44%, 100% { offset-distance: 100%; opacity: 0; }
-}
-
-@keyframes send-reply {
-  0%, 48% { offset-distance: 0%; opacity: 0; }
-  52%, 92% { opacity: 1; }
-  96%, 100% { offset-distance: 100%; opacity: 0; }
+@keyframes sway {
+  from { transform: skewX(-10deg); }
+  to { transform: scaleY(0.6) skewX(12deg); }
 }
 
 /* Wallet: each transfer writes one line on both sides. */

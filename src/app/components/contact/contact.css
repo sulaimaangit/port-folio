@@ -10,11 +10,7 @@ section {
 }
 
 .contact-visual {
-  padding: 28px 20px;
-  border: 1px solid var(--line);
-  background:
-    radial-gradient(circle at 50% 45%, rgba(0, 255, 65, 0.07), transparent 65%),
-    var(--paper);
+  mask-image: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent);
 }
 
 .contact-visual app-project-visual {
