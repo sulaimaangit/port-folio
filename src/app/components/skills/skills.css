@@ -4,11 +4,6 @@
   gap: 14px;
 }
 
-/* A single card in the last row takes all of it. */
-.skill-card:last-child:nth-child(4n + 1) {
-  grid-column: 1 / -1;
-}
-
 .skill-card {
   min-width: 0;
   border: 1px solid var(--line);

@@ -309,24 +309,33 @@ export const projects: Project[] = [
   },
 ];
 
+/** Ways of working and everyday tools. The homepage does not count these as technologies. */
+const dailyOperations = [
+  'Release Management',
+  'Incident Response',
+  'Root-Cause Analysis',
+  'Monitoring & Alerting',
+  'Jira & ServiceNow',
+  'Git & Version Control',
+];
+
 export const skillGroups: SkillGroup[] = [
-  { id: 'platform', label: 'Cloud & DevOps', items: ['AWS', 'IAM', 'Docker', 'CI/CD', 'Linux', 'Deployments'] },
+  {
+    id: 'platform',
+    label: 'Cloud & DevOps',
+    items: ['AWS', 'IAM', 'Docker', 'Kubernetes', 'Helm', 'Argo CD', 'CI/CD', 'GitHub Actions', 'Nginx', 'Linux', 'Deployments'],
+  },
   {
     id: 'operations',
     label: 'Operations',
-    items: ['Release Management', 'Incident Response', 'Root-Cause Analysis', 'Monitoring & Alerting', 'Jira & ServiceNow', 'Git & Version Control'],
+    items: [...dailyOperations, 'Prometheus & Grafana', 'k6 Load Testing'],
   },
   {
     id: 'backend',
     label: 'Backend',
-    items: ['Java', 'Spring Boot', 'Microservices', 'REST APIs', 'MySQL & PostgreSQL', 'SQL Server (SSMS)'],
+    items: ['Java', 'Spring Boot', 'Microservices', 'REST APIs', 'Kafka', 'Redis', 'MySQL & PostgreSQL', 'SQL Server (SSMS)', 'Testcontainers'],
   },
   { id: 'frontend', label: 'Frontend', items: ['Angular', 'TypeScript', 'HTML & CSS'] },
-  {
-    id: 'projects',
-    label: 'Used in My Projects',
-    items: ['Kubernetes', 'Helm', 'Argo CD', 'GitHub Actions', 'Prometheus & Grafana', 'Kafka', 'Redis', 'Nginx', 'k6 Load Testing', 'Testcontainers'],
-  },
 ];
 
 /**
@@ -345,7 +354,7 @@ export function yearsSince(start: string, now: Date = new Date()): number {
 
 export function buildStats(now: Date = new Date()): Stat[] {
   const technologies = new Set(
-    skillGroups.filter((group) => group.id !== 'operations').flatMap((group) => group.items),
+    skillGroups.flatMap((group) => group.items).filter((item) => !dailyOperations.includes(item)),
   );
 
   return [
