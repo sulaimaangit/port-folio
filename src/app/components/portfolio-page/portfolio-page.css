@@ -4,9 +4,20 @@
   scroll-margin-top: 68px;
 }
 
-/* Sets the closing section apart from the project cards. */
+/* Fills the screen between the menu and the footer, so it stands on its own. */
 #contact {
-  margin-top: 64px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100svh - 68px - var(--footer-height));
+  padding: clamp(24px, 5svh, 44px) 0;
+}
+
+/* Low screens leave little room inside the section, so the distance to the projects is added above it. */
+@media (max-height: 800px) {
+  #contact {
+    margin-top: 64px;
+  }
 }
 
 @media (max-width: 760px) {
@@ -16,6 +27,7 @@
 
   #contact {
     margin-top: 44px;
+    padding: 34px 0;
   }
 }
 
