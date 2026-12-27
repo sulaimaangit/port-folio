@@ -38,11 +38,6 @@ section {
   margin: 28px 0;
 }
 
-/* The third button takes a row of its own. */
-.contact-choice:last-child:nth-child(odd) {
-  grid-column: 1 / -1;
-}
-
 .contact-choice {
   min-width: 0;
   min-height: 58px;
