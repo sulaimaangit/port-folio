@@ -118,7 +118,7 @@ export const journey: JourneyEntry[] = [
   {
     id: 'mechatronics-degree',
     date: '2019 – 2023',
-    title: 'B.E. Mechatronics Engineering · Sona College of Engineering',
+    title: 'B.E. Mechatronics Engineering · Sona College of Technology',
     summary: 'Bachelor of Engineering',
     tags: ['Engineering Systems', 'Teamwork', 'Event Planning'],
     details: [
