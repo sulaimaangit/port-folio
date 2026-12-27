@@ -26,7 +26,6 @@ export interface Profile {
   location: string;
   domains: string;
   lookingFor: string;
-  learning: string;
   /** File in public/, e.g. 'Resume.pdf'. Null hides the download button. */
   resume: string | null;
 }
@@ -97,7 +96,6 @@ export const profile: Profile = {
   location: 'Chennai, India · Open to Relocation',
   domains: 'Retail & Banking',
   lookingFor: 'DevOps Engineer Roles',
-  learning: 'AWS Certification · Networking',
   resume: 'Muhammad-Sulaimaan-Resume.pdf',
 };
 
@@ -107,7 +105,6 @@ export const aboutFacts: { label: string; value: string }[] = [
   { label: 'Currently', value: profile.currentRole },
   { label: 'Domains', value: profile.domains },
   { label: 'Looking For', value: profile.lookingFor },
-  { label: 'Learning', value: profile.learning },
 ];
 
 /**

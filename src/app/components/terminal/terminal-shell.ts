@@ -76,12 +76,10 @@ function buildHome(): DirNode {
       '',
       'Software Engineer working on retail and banking applications.',
       'I run controlled deployments, monitor live systems, and resolve',
-      'production incidents down to the code. My next step is a full-time',
-      'DevOps role.',
+      'production incidents down to the code.',
       '',
       `Based in:    ${profile.location}`,
       `Looking for: ${profile.lookingFor}`,
-      `Learning:    ${profile.learning}`,
     ]),
     'contact.txt': file([
       `Email     ${profile.email}`,
