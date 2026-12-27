@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { overviewFacts, profile, yearsSince } from '../../data/profile';
+import { aboutFacts, profile, yearsSince } from '../../data/profile';
 import { TerminalComponent } from '../terminal/terminal';
 
 @Component({
@@ -9,7 +9,6 @@ import { TerminalComponent } from '../terminal/terminal';
   styleUrl: './about.css',
 })
 export class AboutComponent {
-  readonly profile = profile;
   readonly years = yearsSince(profile.careerStart);
-  readonly facts = overviewFacts;
+  readonly facts = aboutFacts;
 }

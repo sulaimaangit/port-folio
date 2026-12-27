@@ -1,10 +1,10 @@
 import { TestBed } from '@angular/core/testing';
 import { projects } from '../../data/profile';
-import { WorkComponent } from './work';
+import { ProjectsComponent } from './projects';
 
-describe('WorkComponent', () => {
+describe('ProjectsComponent', () => {
   async function render(): Promise<{ page: HTMLElement; settle: () => Promise<unknown> }> {
-    const fixture = TestBed.createComponent(WorkComponent);
+    const fixture = TestBed.createComponent(ProjectsComponent);
     await fixture.whenStable();
     return { page: fixture.nativeElement, settle: () => fixture.whenStable() };
   }

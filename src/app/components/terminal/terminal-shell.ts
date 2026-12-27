@@ -1,4 +1,4 @@
-import { buildStats, journey, profile, projects, skillGroups } from '../../data/profile';
+import { buildStats, experience, profile, projects, skillGroups } from '../../data/profile';
 
 export type Tone = 'dir' | 'err' | 'hi' | 'dim';
 export interface Segment {
@@ -32,9 +32,9 @@ const plain = (text: string): Line => [{ text }];
 const error = (text: string): Line => [{ text, tone: 'err' }];
 
 function buildHome(): DirNode {
-  const experience: Record<string, FsNode> = {};
-  for (const entry of [...journey].reverse()) {
-    experience[`${entry.id}.txt`] = file([
+  const experienceFiles: Record<string, FsNode> = {};
+  for (const entry of [...experience].reverse()) {
+    experienceFiles[`${entry.id}.txt`] = file([
       entry.title,
       `${entry.date} · ${entry.summary}`,
       '',
@@ -89,7 +89,7 @@ function buildHome(): DirNode {
       `GitHub    ${profile.links.github}`,
       `Meeting   ${profile.links.calendar}`,
     ]),
-    experience: dir(experience),
+    experience: dir(experienceFiles),
     projects: dir(projectFiles),
     skills: dir(skills),
     '.bashrc': file([

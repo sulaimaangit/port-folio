@@ -21,11 +21,11 @@ export class HeaderComponent {
   readonly activeId = inject(ActiveSectionService).activeId;
   readonly progress = signal(0);
   readonly links: NavLink[] = [
-    { id: 'about', path: '/about', label: 'Overview' },
+    { id: 'about', path: '/about', label: 'About' },
     { id: 'skills', path: '/skills', label: 'Skills' },
-    { id: 'journey', path: '/journey', label: 'Journey' },
-    { id: 'work', path: '/work', label: 'Work' },
-    { id: 'connect', path: '/connect', label: 'Connect!' },
+    { id: 'experience', path: '/experience', label: 'Experience' },
+    { id: 'projects', path: '/projects', label: 'Projects' },
+    { id: 'contact', path: '/contact', label: 'Contact' },
   ];
 
   isMenuOpen = false;

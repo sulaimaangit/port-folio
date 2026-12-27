@@ -3,12 +3,14 @@ import { PortfolioPageComponent } from './components/portfolio-page/portfolio-pa
 
 export const routes: Routes = [
   { path: '', component: PortfolioPageComponent, data: { scrollTo: 'home' }, title: 'Home' },
-  { path: 'work', component: PortfolioPageComponent, data: { scrollTo: 'work' }, title: 'Work' },
-  { path: 'about', component: PortfolioPageComponent, data: { scrollTo: 'about' }, title: 'Overview' },
+  { path: 'about', component: PortfolioPageComponent, data: { scrollTo: 'about' }, title: 'About' },
   { path: 'skills', component: PortfolioPageComponent, data: { scrollTo: 'skills' }, title: 'Skills' },
-  { path: 'connect', component: PortfolioPageComponent, data: { scrollTo: 'connect' }, title: 'Connect' },
-  { path: 'contact', redirectTo: 'connect' },
-  { path: 'journey', component: PortfolioPageComponent, data: { scrollTo: 'journey' }, title: 'Journey' },
-  { path: 'experience', redirectTo: 'journey' },
+  { path: 'experience', component: PortfolioPageComponent, data: { scrollTo: 'experience' }, title: 'Experience' },
+  { path: 'projects', component: PortfolioPageComponent, data: { scrollTo: 'projects' }, title: 'Projects' },
+  { path: 'contact', component: PortfolioPageComponent, data: { scrollTo: 'contact' }, title: 'Contact' },
+  // Earlier addresses, so that links people already have keep working.
+  { path: 'journey', redirectTo: 'experience' },
+  { path: 'work', redirectTo: 'projects' },
+  { path: 'connect', redirectTo: 'contact' },
   { path: '**', redirectTo: '' },
 ];

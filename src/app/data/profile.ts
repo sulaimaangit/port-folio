@@ -27,7 +27,7 @@ export interface Profile {
   learning: string;
 }
 
-export interface JourneyEntry {
+export interface ExperienceEntry {
   id: string;
   date: string;
   title: string;
@@ -95,8 +95,8 @@ export const profile: Profile = {
   learning: 'AWS Certification · Networking',
 };
 
-/** Quick facts shown in the Overview section, in display order. */
-export const overviewFacts: { label: string; value: string }[] = [
+/** Quick facts shown in the About section, in display order. */
+export const aboutFacts: { label: string; value: string }[] = [
   { label: 'Based In', value: profile.location },
   { label: 'Currently', value: profile.currentRole },
   { label: 'Domains', value: profile.domains },
@@ -105,7 +105,7 @@ export const overviewFacts: { label: string; value: string }[] = [
 ];
 
 /**
- * Rough, honest figures from the LTM role. They feed the Journey points and the
+ * Rough, honest figures from the LTM role. They feed the Experience points and the
  * homepage stats, so update them here only.
  */
 export const impact = {
@@ -114,7 +114,7 @@ export const impact = {
   users: '10,000+',
 };
 
-export const journey: JourneyEntry[] = [
+export const experience: ExperienceEntry[] = [
   {
     id: 'mechatronics-degree',
     date: '2019 – 2023',

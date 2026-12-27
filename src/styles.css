@@ -3,7 +3,7 @@
 }
 
 html {
-  scroll-behavior: auto;
+  scrollbar-color: var(--accent-soft) var(--paper);
 }
 
 body {
@@ -20,20 +20,13 @@ a {
 }
 
 button,
-input,
-textarea,
-select {
+input {
   font: inherit;
 }
 
 dl,
 dd {
   margin: 0;
-}
-
-img {
-  display: block;
-  max-width: 100%;
 }
 
 ::selection {
@@ -44,10 +37,6 @@ img {
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-}
-
-html {
-  scrollbar-color: var(--accent-soft) var(--paper);
 }
 
 .visually-hidden {
@@ -101,9 +90,7 @@ html {
     opacity: 1;
     transform: none;
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
@@ -170,7 +157,6 @@ html {
   --accent-foreground: #001407;
   --line: #145c2b;
   --surface-soft: #07190d;
-  --surface-accent: #0b2111;
   --text-soft: #97eaaa;
   --heading-soft: #51ff78;
   --mono: 'DM Mono', monospace;

@@ -1,16 +1,16 @@
 import { Component, signal } from '@angular/core';
-import { journey } from '../../data/profile';
+import { experience } from '../../data/profile';
 
 const VISIBLE_DETAILS = 4;
 
 @Component({
-  selector: 'app-journey',
-  templateUrl: './journey.html',
-  styleUrl: './journey.css',
+  selector: 'app-experience',
+  templateUrl: './experience.html',
+  styleUrl: './experience.css',
 })
-export class JourneyComponent {
+export class ExperienceComponent {
   /** Newest first, so the current role is read first. */
-  readonly entries = [...journey].reverse();
+  readonly entries = [...experience].reverse();
   readonly visibleDetails = VISIBLE_DETAILS;
   readonly expanded = signal<ReadonlySet<string>>(new Set());
 

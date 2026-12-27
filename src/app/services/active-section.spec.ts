@@ -3,7 +3,7 @@ import { ActiveSectionService } from './active-section';
 describe('ActiveSectionService', () => {
   let report: (entries: { target: Element; isIntersecting: boolean; intersectionRatio: number }[]) => void;
   let service: ActiveSectionService;
-  const sections = ['home', 'work', 'connect'].map((id) => Object.assign(document.createElement('section'), { id }));
+  const sections = ['home', 'projects', 'contact'].map((id) => Object.assign(document.createElement('section'), { id }));
 
   const scrollTo = (y: number): void => {
     vi.stubGlobal('scrollY', y);
@@ -36,14 +36,14 @@ describe('ActiveSectionService', () => {
   it('follows the section at the top, and selects the last one at the end of the page', () => {
     scrollTo(1500);
     report([{ target: sections[1], isIntersecting: true, intersectionRatio: 0.5 }]);
-    expect(service.activeId()).toBe('work');
+    expect(service.activeId()).toBe('projects');
 
-    // "work" still fills the top of the screen here, because "connect" is short.
+    // "projects" still fills the top of the screen here, because "contact" is short.
     scrollTo(2100);
-    expect(service.activeId()).toBe('connect');
+    expect(service.activeId()).toBe('contact');
 
     scrollTo(1900);
-    expect(service.activeId()).toBe('work');
+    expect(service.activeId()).toBe('projects');
   });
 
   it('stops listening once disconnected', () => {

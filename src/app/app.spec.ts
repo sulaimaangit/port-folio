@@ -35,11 +35,11 @@ describe('App', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelectorAll('h1').length).toBe(1);
     expect([...compiled.querySelectorAll('h2')].map((h2) => h2.textContent)).toEqual([
-      'Overview',
+      'About',
       'Skills',
-      'Journey',
-      'Work',
-      'Connect',
+      'Experience',
+      'Projects',
+      'Contact',
     ]);
   });
 });

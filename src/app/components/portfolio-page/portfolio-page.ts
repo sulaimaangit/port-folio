@@ -13,10 +13,10 @@ import { ActiveSectionService } from '../../services/active-section';
 import { scrollToSection } from '../../utils/scroll-to-section';
 import { AboutComponent } from '../about/about';
 import { ContactComponent } from '../contact/contact';
+import { ExperienceComponent } from '../experience/experience';
 import { HomeComponent } from '../home/home';
-import { JourneyComponent } from '../journey/journey';
+import { ProjectsComponent } from '../projects/projects';
 import { SkillsComponent } from '../skills/skills';
-import { WorkComponent } from '../work/work';
 
 @Component({
   selector: 'app-portfolio-page',
@@ -24,8 +24,8 @@ import { WorkComponent } from '../work/work';
     HomeComponent,
     AboutComponent,
     SkillsComponent,
-    JourneyComponent,
-    WorkComponent,
+    ExperienceComponent,
+    ProjectsComponent,
     ContactComponent,
     RevealDirective,
   ],

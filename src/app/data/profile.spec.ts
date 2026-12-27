@@ -1,4 +1,4 @@
-import { buildStats, journey, overviewFacts, projects, skillGroups, yearsSince } from './profile';
+import { aboutFacts, buildStats, experience, projects, skillGroups, yearsSince } from './profile';
 
 describe('profile data', () => {
   it('computes experience in half-year steps', () => {
@@ -19,12 +19,12 @@ describe('profile data', () => {
 
   it('starts every label and sentence with a capital, and ends sentences with a full stop', () => {
     const sentences = [
-      ...journey.flatMap((entry) => entry.details),
+      ...experience.flatMap((entry) => entry.details),
       ...projects.flatMap((project) => [project.summary, project.problem, project.role ?? [], project.highlights].flat()),
     ];
     const labels = [
-      ...overviewFacts.flatMap((fact) => [fact.label, fact.value]),
-      ...journey.flatMap((entry) => [entry.title, entry.summary, ...entry.tags]),
+      ...aboutFacts.flatMap((fact) => [fact.label, fact.value]),
+      ...experience.flatMap((entry) => [entry.title, entry.summary, ...entry.tags]),
       ...projects.flatMap((project) => [project.title, ...project.stack, ...(project.results ?? []).map((result) => result.label)]),
       ...skillGroups.flatMap((group) => [group.label, ...group.items]),
     ];

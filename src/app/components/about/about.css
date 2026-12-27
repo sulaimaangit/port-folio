@@ -66,12 +66,6 @@
   line-height: 1.5;
 }
 
-@media (max-width: 480px) {
-  .facts {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 .about-terminal {
   grid-area: terminal;
   align-self: start;
@@ -96,5 +90,9 @@
 @media (max-width: 480px) {
   .about-inner {
     gap: 30px;
+  }
+
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
