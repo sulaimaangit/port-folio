@@ -295,7 +295,6 @@ export const projects: Project[] = [
   {
     id: 'ipl-auction',
     title: 'IPL Auction Website',
-    status: 'In Development',
     summary:
       'A cricket player auction with live bidding, from the player list to the final squads.',
     problem:
