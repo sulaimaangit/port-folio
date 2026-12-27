@@ -20,13 +20,11 @@ describe('App', () => {
     expect(compiled.querySelector('app-header nav')).toBeTruthy();
   });
 
-  it('should render the hero heading, call to action and stats', async () => {
+  it('should render the hero heading, status and stats', async () => {
     const fixture = TestBed.createComponent(HomeComponent);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('h1')?.textContent).toContain('Building reliable software');
-    expect(compiled.querySelector('.cta-primary')?.textContent).toContain('See My Projects');
-    expect(compiled.querySelector('.hero-cta')?.textContent).toContain('Get in Touch');
     expect(compiled.querySelectorAll('.stat').length).toBe(4);
     expect(compiled.querySelector('.status')?.textContent).toContain('Open to New Opportunities');
   });
