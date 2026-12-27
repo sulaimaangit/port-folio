@@ -4,7 +4,7 @@ import { PortfolioPageComponent } from './components/portfolio-page/portfolio-pa
 export const routes: Routes = [
   { path: '', component: PortfolioPageComponent, data: { scrollTo: 'home' }, title: 'Home' },
   { path: 'work', component: PortfolioPageComponent, data: { scrollTo: 'work' }, title: 'Work' },
-  { path: 'about', component: PortfolioPageComponent, data: { scrollTo: 'about' }, title: 'About' },
+  { path: 'about', component: PortfolioPageComponent, data: { scrollTo: 'about' }, title: 'Overview' },
   { path: 'skills', component: PortfolioPageComponent, data: { scrollTo: 'skills' }, title: 'Skills' },
   { path: 'connect', component: PortfolioPageComponent, data: { scrollTo: 'connect' }, title: 'Connect' },
   { path: 'contact', redirectTo: 'connect' },

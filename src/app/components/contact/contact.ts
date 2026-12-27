@@ -10,7 +10,7 @@ export class ContactComponent {
   readonly profile = profile;
   readonly copied = signal(false);
   readonly opportunityMailto =
-    `mailto:${profile.email}?subject=${encodeURIComponent("Let's discuss an opportunity")}` +
+    `mailto:${profile.email}?subject=${encodeURIComponent("Let's Discuss an Opportunity")}` +
     `&body=${encodeURIComponent(
       `Hi ${profile.shortName},\r\n\r\nI'd like to discuss a role, a project, or a collaboration.\r\n\r\nHere's a little context:\r\n\r\nBest,\r\n`,
     )}`;

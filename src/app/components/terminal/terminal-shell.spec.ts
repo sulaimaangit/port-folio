@@ -49,7 +49,7 @@ describe('TerminalShell', () => {
     const all = text(shell.execute('cat projects/*').output);
     expect(all).toContain('# RigForge');
     expect(all).toContain('# IPL Auction Website');
-    expect(all).toContain('status: In development');
+    expect(all).toContain('Status: In Development');
   });
 
   it('prints a tree with a summary', () => {

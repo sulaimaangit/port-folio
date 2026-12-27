@@ -12,7 +12,8 @@ export function scrollToSection(id: string): void {
 
   const start = window.scrollY;
   const marginTop = Number.parseFloat(getComputedStyle(section).scrollMarginTop) || 0;
-  const target = Math.max(0, start + section.getBoundingClientRect().top - marginTop);
+  const end = document.documentElement.scrollHeight - window.innerHeight;
+  const target = Math.max(0, Math.min(end, start + section.getBoundingClientRect().top - marginTop));
   const distance = target - start;
 
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || Math.abs(distance) < 1) {

@@ -38,13 +38,13 @@ svg {
 
 .node text {
   fill: var(--text-soft);
-  font-size: 12px;
+  font-size: var(--label-size, 15px);
   text-anchor: middle;
 }
 
 .note {
   fill: var(--muted);
-  font-size: 11px;
+  font-size: var(--note-size, 14px);
   text-anchor: middle;
 }
 
@@ -149,7 +149,7 @@ svg {
 
 .alert-label {
   fill: var(--ink);
-  font-size: 12px;
+  font-size: var(--label-size, 15px);
   text-anchor: end;
 }
 
@@ -242,7 +242,7 @@ svg {
 /* Wallet: each transfer writes one line on both sides. */
 .debit,
 .credit {
-  font-size: 13px;
+  font-size: 15px;
   text-anchor: end;
 }
 
@@ -251,7 +251,7 @@ svg {
 
 .balance {
   fill: var(--text-soft);
-  font-size: 12px;
+  font-size: var(--note-size, 14px);
   text-anchor: middle;
 }
 
@@ -286,13 +286,6 @@ svg {
   0%, 68% { opacity: 0; }
   74%, 94% { opacity: 1; }
   100% { opacity: 0; }
-}
-
-@media (max-width: 480px) {
-  .node text,
-  .note {
-    font-size: 13px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,6 +1,6 @@
 ﻿# Muhammad Sulaimaan — Portfolio
 
-A static Angular portfolio built with Angular 22. It includes selected projects, experience, education, skills, contact links, prefilled hiring email, and a Google Calendar booking link.
+A static Angular portfolio built with Angular 22. It includes selected projects, experience, education, skills, contact links, a prefilled hiring email, and a Google Calendar booking link.
 
 ## Run locally
 
@@ -20,7 +20,7 @@ Open `http://localhost:4200/` in your browser. Angular CLI serves the site and r
 
 ## Change the content
 
-Most text, and every project, lives in `src/app/data/profile.ts`. A project with a `visual` is shown large, with an animated drawing from `src/app/components/project-visual`. The others appear under "More projects". Set `repoUrl` to show the GitHub button.
+Most text, and every project, lives in `src/app/data/profile.ts`. A project with a `visual` is shown large, with an animated drawing from `src/app/components/project-visual`. The others appear under "More Projects". Set `repoUrl` to show the GitHub button.
 
 Run the tests with `npm test`.
 

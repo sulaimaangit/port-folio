@@ -40,7 +40,7 @@ function buildHome(): DirNode {
       '',
       ...entry.details.map((detail) => `- ${detail}`),
       '',
-      `tags: ${entry.tags.join(', ')}`,
+      `Tags: ${entry.tags.join(', ')}`,
     ]);
   }
 
@@ -48,19 +48,19 @@ function buildHome(): DirNode {
   for (const project of projects) {
     projectFiles[`${project.id}.md`] = file([
       `# ${project.title}`,
-      ...(project.status ? [`status: ${project.status}`] : []),
+      ...(project.status ? [`Status: ${project.status}`] : []),
       '',
       project.summary,
       '',
       '## Problem',
       project.problem,
       '',
-      ...(project.role ? ['## My role', project.role, ''] : []),
-      '## Highlights',
+      ...(project.role ? ['## My Role', project.role, ''] : []),
+      '## How It Works',
       ...project.highlights.map((item) => `- ${item}`),
       '',
-      `stack: ${project.stack.join(' · ')}`,
-      ...(project.repoUrl ? [`code:  ${project.repoUrl}`] : []),
+      `Stack: ${project.stack.join(' · ')}`,
+      ...(project.repoUrl ? [`Code:  ${project.repoUrl}`] : []),
     ]);
   }
 
@@ -74,19 +74,20 @@ function buildHome(): DirNode {
       `${profile.name}`,
       `${profile.role} · ${profile.currentRole}`,
       '',
-      'Backend & DevOps engineer on retail and banking applications. I run',
-      'controlled deployments, monitor live systems, and resolve production',
-      'incidents down to the code. Next step: a full-time DevOps role.',
+      'Backend & DevOps Engineer working on retail and banking applications.',
+      'I run controlled deployments, monitor live systems, and resolve',
+      'production incidents down to the code. My next step is a full-time',
+      'DevOps role.',
       '',
-      `based in:    ${profile.location}`,
-      `looking for: ${profile.lookingFor}`,
-      `learning:    ${profile.learning}`,
+      `Based in:    ${profile.location}`,
+      `Looking for: ${profile.lookingFor}`,
+      `Learning:    ${profile.learning}`,
     ]),
     'contact.txt': file([
-      `email     ${profile.email}`,
-      `linkedin  ${profile.links.linkedin}`,
-      `github    ${profile.links.github}`,
-      `meeting   ${profile.links.calendar}`,
+      `Email     ${profile.email}`,
+      `LinkedIn  ${profile.links.linkedin}`,
+      `GitHub    ${profile.links.github}`,
+      `Meeting   ${profile.links.calendar}`,
     ]),
     experience: dir(experience),
     projects: dir(projectFiles),
@@ -95,29 +96,29 @@ function buildHome(): DirNode {
       'export EDITOR=vim',
       'export PS1="\\u@\\h:\\w\\$ "',
       "alias ll='ls -la'",
-      '# there is no spoon',
+      '# There is no spoon.',
     ]),
   });
 }
 
 const COMMANDS: Record<string, string> = {
-  help: 'show this help',
-  ls: 'list directory contents (-a, -l)',
-  ll: 'alias for ls -la',
-  cd: 'change directory',
-  pwd: 'print working directory',
-  cat: 'print file contents (supports *)',
-  tree: 'show the directory tree',
-  neofetch: 'system information',
-  whoami: 'print current user',
-  echo: 'print text',
-  date: 'print the date',
-  uname: 'print system information (-a)',
-  hostname: 'print host name',
-  history: 'show command history',
-  clear: 'clear the screen (Ctrl+L)',
-  sudo: 'run a command as root',
-  exit: 'leave the session',
+  help: 'Show this help',
+  ls: 'List directory contents (-a, -l)',
+  ll: 'Alias for ls -la',
+  cd: 'Change directory',
+  pwd: 'Print working directory',
+  cat: 'Print file contents (supports *)',
+  tree: 'Show the directory tree',
+  neofetch: 'Show system information',
+  whoami: 'Print the current user',
+  echo: 'Print text',
+  date: 'Print the date',
+  uname: 'Print the system name (-a for details)',
+  hostname: 'Print the host name',
+  history: 'Show the command history',
+  clear: 'Clear the screen (Ctrl+L)',
+  sudo: 'Run a command as root',
+  exit: 'Leave the session',
 };
 
 export class TerminalShell {
@@ -200,7 +201,7 @@ export class TerminalShell {
       case 'mkdir':
       case 'vim':
       case 'nano':
-        return { output: [error(`${name}: read-only file system`)] };
+        return { output: [error(`${name}: Read-only file system`)] };
       default:
         return { output: [error(`${rawName}: command not found`)] };
     }

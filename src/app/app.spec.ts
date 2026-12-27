@@ -25,10 +25,10 @@ describe('App', () => {
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('h1')?.textContent).toContain('Building reliable software');
-    expect(compiled.querySelector('.cta-primary')?.textContent).toContain('See my projects');
-    expect(compiled.querySelector('.hero-cta')?.textContent).toContain('Get in touch');
+    expect(compiled.querySelector('.cta-primary')?.textContent).toContain('See My Projects');
+    expect(compiled.querySelector('.hero-cta')?.textContent).toContain('Get in Touch');
     expect(compiled.querySelectorAll('.stat').length).toBe(4);
-    expect(compiled.querySelector('.status')?.textContent).toContain('Open to new opportunities');
+    expect(compiled.querySelector('.status')?.textContent).toContain('Open to New Opportunities');
   });
 
   it('should have exactly one h1 on the portfolio page', async () => {
