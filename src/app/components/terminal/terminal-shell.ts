@@ -72,9 +72,9 @@ function buildHome(): DirNode {
   return dir({
     'about.txt': file([
       `${profile.name}`,
-      `${profile.role} · ${profile.currentRole}`,
+      profile.currentRole,
       '',
-      'Backend & DevOps Engineer working on retail and banking applications.',
+      'Software Engineer working on retail and banking applications.',
       'I run controlled deployments, monitor live systems, and resolve',
       'production incidents down to the code. My next step is a full-time',
       'DevOps role.',

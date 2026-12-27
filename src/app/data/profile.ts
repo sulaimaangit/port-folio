@@ -82,7 +82,7 @@ export interface Stat {
 export const profile: Profile = {
   name: 'Muhammad Sulaimaan S',
   shortName: 'Sulaimaan',
-  role: 'Backend & DevOps Engineer',
+  role: 'Software Engineer',
   currentRole: 'Software Engineer at LTM',
   focus: 'DevOps & Production Reliability',
   email: 'sulaimaan.works@gmail.com',
