@@ -1,16 +1,11 @@
 .hero {
   position: relative;
-  min-height: calc(100vh - 64px);
-  min-height: calc(100svh - 64px);
-  display: flex;
-  align-items: center;
-  overflow: hidden;
 }
 
 .hero-inner {
   position: relative;
   z-index: 1;
-  padding: 64px 0 80px;
+  padding-top: 28px;
 }
 
 .status {
@@ -174,12 +169,8 @@
 }
 
 @media (max-width: 760px) {
-  .hero {
-    min-height: auto;
-  }
-
   .hero-inner {
-    padding: 56px 0 64px;
+    padding-top: 14px;
   }
 
   .stats {
@@ -196,10 +187,6 @@
 }
 
 @media (max-width: 480px) {
-  .hero-inner {
-    padding: 44px 0 56px;
-  }
-
   .cta {
     flex: 1 1 100%;
     justify-content: space-between;

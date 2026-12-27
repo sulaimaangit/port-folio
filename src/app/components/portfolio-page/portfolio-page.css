@@ -1,5 +1,13 @@
+/* The only place that sets the space between sections. */
 .page-section {
-  scroll-margin-top: 76px;
+  padding: 44px 0;
+  scroll-margin-top: 68px;
+}
+
+@media (max-width: 760px) {
+  .page-section {
+    padding: 34px 0;
+  }
 }
 
 .page-section:focus {

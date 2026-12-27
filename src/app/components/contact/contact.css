@@ -1,6 +1,5 @@
 .contact-section {
   color: var(--ink);
-  padding: 56px 0;
 }
 
 .contact-intro {
@@ -121,10 +120,6 @@
 }
 
 @media (max-width: 760px) {
-  .contact-section {
-    padding: 40px 0 44px;
-  }
-
   .contact-choices {
     grid-template-columns: 1fr;
     max-width: 480px;
@@ -143,10 +138,6 @@
 }
 
 @media (max-width: 480px) {
-  .contact-section {
-    padding: 32px 0 40px;
-  }
-
   .contact-choices {
     margin-top: 24px;
   }
