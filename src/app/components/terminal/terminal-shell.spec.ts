@@ -48,7 +48,6 @@ describe('TerminalShell', () => {
     expect(text(shell.execute('cat skills/backend.txt').output)).toContain('Spring Boot');
     const all = text(shell.execute('cat projects/*').output);
     expect(all).toContain('# RigForge');
-    expect(all).toContain('# Cloud Delivery & Operations');
     expect(all).toContain('# IPL Auction Website');
     expect(all).toContain('status: In development');
   });

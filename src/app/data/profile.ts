@@ -307,23 +307,6 @@ export const projects: Project[] = [
     stack: ['Java', 'Spring Boot', 'Angular', 'TypeScript', 'PostgreSQL', 'Docker'],
     repoUrl: 'https://github.com/sulaimaangit/ipl-auction-platform',
   },
-  {
-    id: 'cloud-delivery',
-    title: 'Cloud Delivery & Operations',
-    status: 'In development',
-    summary:
-      'Spring Boot applications deployed to AWS with scoped IAM roles, CI/CD pipelines, and monitoring.',
-    problem:
-      'Shipping an application is only half the job: it has to be deployed safely, monitored, and kept stable once real users arrive.',
-    role: 'Owned deployments, access setup, and day-to-day production operations.',
-    highlights: [
-      'Deployed Spring Boot and Angular applications to AWS.',
-      'Secured access to cloud resources with scoped IAM roles.',
-      'Automated build and release steps with CI/CD pipelines.',
-      'Monitored application health and traced production incidents to their root cause.',
-    ],
-    stack: ['AWS', 'IAM', 'CI/CD', 'Linux', 'Spring Boot', 'Angular'],
-  },
 ];
 
 export const skillGroups: SkillGroup[] = [
