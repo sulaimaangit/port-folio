@@ -9,15 +9,6 @@ section {
   min-width: 0;
 }
 
-.contact-visual {
-  mask-image: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent);
-}
-
-.contact-visual app-project-visual {
-  max-width: 480px;
-  margin: 0 auto;
-}
-
 .contact-intro {
   max-width: 620px;
   margin: 22px 0 0;

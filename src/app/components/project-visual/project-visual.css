@@ -74,7 +74,7 @@ svg {
   animation-play-state: paused;
 }
 
-:host(.is-playing) :is(.packet, .pod, .latency, .alert-dot, .alert-ring, .alert-label, .signal rect, .entry, .envelope, .wave) {
+:host(.is-playing) :is(.packet, .pod, .latency, .alert-dot, .alert-ring, .alert-label, .signal rect, .entry, .envelope) {
   animation-play-state: running;
 }
 
@@ -237,36 +237,6 @@ svg {
 @keyframes receive-mail {
   0%, 90%, 100% { stroke: var(--accent); fill: transparent; }
   95% { stroke: var(--ink); fill: var(--accent-soft); }
-}
-
-/*
- * Contact: thin lines, held at both ends, swing slowly one after the other. Only the transform
- * changes, so the graphics card does the work. The bright line never goes flat, because a flat
- * line would lose its thickness.
- */
-.wave {
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 1.2;
-  opacity: 0.26;
-  transform-origin: 0 110px;
-  animation: swing 11s ease-in-out infinite alternate paused;
-}
-
-.wave.is-bright {
-  stroke-width: 2;
-  opacity: 0.9;
-  animation-name: sway;
-}
-
-@keyframes swing {
-  from { transform: scaleY(1); }
-  to { transform: scaleY(-1); }
-}
-
-@keyframes sway {
-  from { transform: skewX(-10deg); }
-  to { transform: scaleY(0.6) skewX(12deg); }
 }
 
 /* Wallet: each transfer writes one line on both sides. */

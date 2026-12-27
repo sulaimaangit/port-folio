@@ -56,11 +56,6 @@
       <g class="node"><rect x="380" y="54" width="84" height="44" /></g>
       <path class="envelope" d="M404 64H440V88H404ZM404 64L422 78L440 64" />
     }
-    @case ('waves') {
-      @for (wave of waves; track $index) {
-        <path class="wave" [class.is-bright]="$index === 5" [style.animation-delay.s]="$index * -0.45" [attr.d]="wave" />
-      }
-    }
     @case ('wallet') {
       <path class="wire" d="M210 46H270" />
       <circle class="packet wallet-packet" r="5" />
