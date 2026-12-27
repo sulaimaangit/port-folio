@@ -18,14 +18,23 @@
 
 .about-copy > p {
   max-width: 620px;
-  margin: 22px 0 0;
+  margin: 6px 0 0;
   color: var(--text-soft);
-  font-size: clamp(14px, 1.4vw, 16px);
-  line-height: 1.9;
+  font-size: clamp(13.5px, 1.3vw, 15px);
+  line-height: 1.75;
 }
 
 .about-copy > .lead {
+  margin-top: 20px;
   color: var(--ink);
+  font-size: clamp(15px, 1.5vw, 17px);
+}
+
+.about-copy > h3 {
+  margin: 24px 0 0;
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 500;
 }
 
 .facts {
@@ -98,8 +107,4 @@
     gap: 30px;
   }
 
-  .about-copy > p {
-    margin-top: 18px;
-    font-size: 14px;
-  }
 }

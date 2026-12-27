@@ -8,7 +8,15 @@ interface TerminalEntry {
   output: Line[];
 }
 
-export const TERMINAL_SUGGESTIONS = ['neofetch', 'ls', 'cat about.txt', 'tree', 'cat projects/*', 'help'];
+/** Buttons below the terminal. The paths start at ~, so they work from every directory. */
+export const TERMINAL_SUGGESTIONS = [
+  { label: 'About Me', command: 'cat ~/about.txt' },
+  { label: 'Skills', command: 'cat ~/skills/*' },
+  { label: 'Projects', command: 'cat ~/projects/*' },
+  { label: 'Experience', command: 'cat ~/experience/*' },
+  { label: 'Contact', command: 'cat ~/contact.txt' },
+  { label: 'Help', command: 'help' },
+];
 
 @Component({
   selector: 'app-terminal',

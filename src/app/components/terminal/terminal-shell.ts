@@ -35,12 +35,13 @@ function buildHome(): DirNode {
   const experience: Record<string, FsNode> = {};
   for (const entry of [...journey].reverse()) {
     experience[`${entry.id}.txt`] = file([
-      entry.title,
+      `# ${entry.title}`,
       `${entry.date} · ${entry.summary}`,
       '',
       ...entry.details.map((detail) => `- ${detail}`),
       '',
       `Tags: ${entry.tags.join(', ')}`,
+      '',
     ]);
   }
 
@@ -61,12 +62,13 @@ function buildHome(): DirNode {
       '',
       `Stack: ${project.stack.join(' · ')}`,
       ...(project.repoUrl ? [`Code:  ${project.repoUrl}`] : []),
+      '',
     ]);
   }
 
   const skills: Record<string, FsNode> = {};
   for (const group of skillGroups) {
-    skills[`${group.id}.txt`] = file(group.items);
+    skills[`${group.id}.txt`] = file([`# ${group.label}`, ...group.items.map((item) => `- ${item}`), '']);
   }
 
   return dir({
@@ -139,8 +141,8 @@ export class TerminalShell {
     return [
       plain('Welcome to PortfolioOS 22.04 LTS (GNU/Linux 6.8.0-matrix x86_64)'),
       plain(''),
-      [{ text: ' * Type ' }, { text: 'help', tone: 'hi' }, { text: ' to see available commands.' }],
-      [{ text: ' * Press ' }, { text: 'Tab', tone: 'hi' }, { text: ' to autocomplete, ' }, { text: '↑/↓', tone: 'hi' }, { text: ' for history.' }],
+      [{ text: ' * Type ' }, { text: 'help', tone: 'hi' }, { text: ' to see all commands, or use the buttons below.' }],
+      [{ text: ' * Press ' }, { text: 'Tab', tone: 'hi' }, { text: ' to autocomplete and ' }, { text: '↑/↓', tone: 'hi' }, { text: ' to browse the history.' }],
       plain(''),
       [{ text: `Last login: ${this.formatDate(this.now())} from 127.0.0.1`, tone: 'dim' }],
     ];
@@ -398,16 +400,17 @@ export class TerminalShell {
       '              ',
       '              ',
     ];
+    const heading = `${profile.shortName}'s Portfolio`;
     const info: Line[] = [
-      [{ text: USER, tone: 'hi' }, { text: '@' }, { text: HOST, tone: 'hi' }],
-      [{ text: '-'.repeat(USER.length + HOST.length + 1), tone: 'dim' }],
+      [{ text: heading, tone: 'hi' }],
+      [{ text: '-'.repeat(heading.length), tone: 'dim' }],
       [{ text: 'Name: ', tone: 'hi' }, { text: profile.name }],
       [{ text: 'Role: ', tone: 'hi' }, { text: profile.role }],
       [{ text: 'Work: ', tone: 'hi' }, { text: profile.currentRole }],
-      [{ text: 'Uptime: ', tone: 'hi' }, { text: `${stats[0].value} years in the industry` }],
+      [{ text: 'Experience: ', tone: 'hi' }, { text: `${stats[0].value} Years` }],
       [{ text: 'Focus: ', tone: 'hi' }, { text: profile.focus }],
       [{ text: 'Stack: ', tone: 'hi' }, { text: 'AWS · Docker · CI/CD · Linux · Spring Boot' }],
-      [{ text: 'Shell: ', tone: 'hi' }, { text: 'bash 5.2' }],
+      [{ text: 'Shell: ', tone: 'hi' }, { text: 'Bash 5.2' }],
     ];
     return logo.map((art, i) => [{ text: art, tone: 'dir' as Tone }, ...(info[i] ?? [])]);
   }

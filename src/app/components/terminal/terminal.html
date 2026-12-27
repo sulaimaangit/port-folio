@@ -1,8 +1,8 @@
 <div class="terminal" role="region" aria-label="Interactive Linux terminal">
   <div class="titlebar">
     <span class="lights" aria-hidden="true"><span></span><span></span><span></span></span>
-    <span class="title">{{ user }}&#64;{{ host }}: {{ path }}</span>
-    <span class="shell-name" aria-hidden="true">bash</span>
+    <span class="title">Sulaimaan's Terminal</span>
+    <span class="shell-name" aria-hidden="true">Bash</span>
   </div>
 
   <div #history class="screen" aria-live="polite" (click)="focusInput()">
@@ -52,8 +52,10 @@
 
   <div class="hint" id="terminal-hint">
     <span>Try:</span>
-    @for (suggestion of suggestions; track suggestion) {
-      <button type="button" (click)="runSuggestion(suggestion)">{{ suggestion }}</button>
+    @for (suggestion of suggestions; track suggestion.label) {
+      <button type="button" [title]="suggestion.command" (click)="runSuggestion(suggestion.command)">
+        {{ suggestion.label }}
+      </button>
     }
   </div>
 </div>
