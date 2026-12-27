@@ -102,8 +102,8 @@ export const profile: Profile = {
   domains: 'Retail & Banking',
   lookingFor: 'DevOps Engineer Roles',
   learning: 'AWS Certification · Networking',
-  noticePeriod: null,
-  workMode: null,
+  noticePeriod: '30 Days',
+  workMode: 'Remote or Hybrid',
   timeZone: 'Asia/Kolkata',
   resume: null,
 };
@@ -356,7 +356,9 @@ export const skillGroups: SkillGroup[] = [
  * Example:
  *   { name: 'AWS Certified Cloud Practitioner', issuer: 'Amazon Web Services', year: '2025', url: 'https://...' },
  */
-export const certifications: Certification[] = [];
+export const certifications: Certification[] = [
+  { name: 'Certified Ethical Hacker (CEH)', issuer: 'EC-Council', year: '2024' },
+];
 
 /** Whole and half years since `start` (YYYY-MM), e.g. 2.5. */
 export function yearsSince(start: string, now: Date = new Date()): number {
