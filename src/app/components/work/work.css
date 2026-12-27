@@ -28,23 +28,6 @@
   font-weight: 500;
 }
 
-.work-cta {
-  display: inline-flex;
-  gap: 10px;
-  margin-top: 32px;
-  padding-bottom: 6px;
-  border-bottom: 1px solid var(--line);
-  color: var(--text-soft);
-  font-size: 14px;
-  transition: color 0.2s, border-color 0.2s;
-}
-
-.work-cta:hover,
-.work-cta:focus-visible {
-  color: var(--accent);
-  border-color: var(--accent);
-}
-
 @media (max-width: 760px) {
   .featured,
   .more {

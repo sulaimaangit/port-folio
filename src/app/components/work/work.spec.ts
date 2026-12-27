@@ -1,11 +1,9 @@
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
 import { projects } from '../../data/profile';
 import { WorkComponent } from './work';
 
 describe('WorkComponent', () => {
   async function render(): Promise<{ page: HTMLElement; settle: () => Promise<unknown> }> {
-    TestBed.configureTestingModule({ providers: [provideRouter([])] });
     const fixture = TestBed.createComponent(WorkComponent);
     await fixture.whenStable();
     return { page: fixture.nativeElement, settle: () => fixture.whenStable() };
