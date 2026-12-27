@@ -1,13 +1,9 @@
-.section-heading {
-  margin-bottom: 36px;
-}
-
 /* Two projects per row. The first one has a row of its own, so the other six pair up. */
 .featured,
 .more {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 36px 32px;
+  gap: 24px;
 }
 
 .featured > :first-child {
@@ -21,21 +17,15 @@
 }
 
 .more-title {
-  margin: 64px 0 24px;
-  font-size: 22px;
+  margin: 44px 0 18px;
+  font-size: 17px;
   font-weight: 500;
-  letter-spacing: -0.02em;
 }
 
 @media (max-width: 760px) {
   .featured,
   .more {
     grid-template-columns: minmax(0, 1fr);
-    gap: 28px;
-  }
-
-  .more-title {
-    margin: 48px 0 20px;
-    font-size: 19px;
+    gap: 20px;
   }
 }
