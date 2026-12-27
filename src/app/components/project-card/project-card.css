@@ -2,6 +2,7 @@
   position: relative;
   display: block;
   min-width: 0;
+  container-type: inline-size;
 }
 
 .card {
@@ -43,15 +44,14 @@
 
 .stage {
   position: relative;
-  padding: 8px 12px;
-  border-bottom: 1px solid var(--line);
+  padding: 20px 24px;
   background:
     radial-gradient(circle at 50% 40%, rgba(0, 255, 65, 0.07), transparent 65%),
     var(--paper);
 }
 
 .stage app-project-visual {
-  height: 138px;
+  height: 184px;
 }
 
 .body {
@@ -59,7 +59,7 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  padding: 16px 18px;
+  padding: 26px 28px 28px;
 }
 
 h3 {
@@ -69,32 +69,30 @@ h3 {
   gap: 6px 12px;
   margin: 0;
   color: var(--ink);
-  font-size: 16px;
+  font-size: 20px;
   font-weight: 500;
   letter-spacing: -0.02em;
 }
 
 .project-status {
-  padding: 1px 6px;
+  padding: 2px 8px;
   border: 1px dashed var(--accent-soft);
   color: var(--muted);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.02em;
 }
 
 .summary {
-  margin: 6px 0 0;
+  margin: 10px 0 0;
   color: var(--text-soft);
-  font-size: 12.5px;
-  line-height: 1.6;
+  font-size: 14.5px;
+  line-height: 1.75;
 }
 
 .results {
   display: grid;
-  gap: 5px;
-  margin: 12px 0 0;
-  padding: 10px 0;
-  border-block: 1px solid var(--line);
+  gap: 10px;
+  margin: 22px 0 0;
 }
 
 /* The figure comes first on screen, its label first in the markup. */
@@ -102,45 +100,69 @@ h3 {
   display: flex;
   flex-direction: row-reverse;
   align-items: baseline;
-  gap: 10px;
+  gap: 14px;
 }
 
 .results dd {
-  flex: 0 0 94px;
+  flex: 0 0 112px;
   color: var(--accent);
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 500;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.04em;
 }
 
 .results dt {
   flex: 1;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12.5px;
   line-height: 1.5;
+}
+
+/* With enough room, the figures stand side by side above their labels. */
+@container (min-width: 480px) {
+  .results {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .results div {
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .results dt,
+  .results dd {
+    flex: none;
+  }
+
+  .results dd {
+    font-size: 20px;
+  }
 }
 
 .stack {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
-  margin: 12px 0 14px;
+  gap: 8px;
+  margin: 24px 0 26px;
   padding: 0;
   list-style: none;
 }
 
 .stack li {
-  padding: 2px 6px;
-  border: 1px solid var(--line);
+  padding: 3px 10px;
+  background: rgba(0, 255, 65, 0.07);
   color: var(--text-soft);
-  font-size: 10.5px;
+  font-size: 12px;
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 16px;
+  gap: 10px 20px;
   /* Keeps the buttons of a row in line. */
   margin-top: auto;
 }
@@ -149,11 +171,11 @@ h3 {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 34px;
-  padding: 0 12px;
+  min-height: 40px;
+  padding: 0 16px;
   border: 1px solid var(--accent);
   color: var(--accent);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
   transition: background-color 0.2s, color 0.2s;
 }
@@ -168,12 +190,12 @@ h3 {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 34px;
+  min-height: 40px;
   padding: 0 4px;
   border: 0;
   background: none;
   color: var(--text-soft);
-  font-size: 12px;
+  font-size: 13px;
   cursor: pointer;
 }
 
@@ -226,70 +248,105 @@ h3 {
 }
 
 .details-content {
-  padding: 14px 18px 18px;
+  padding: 24px 28px 28px;
   border-top: 1px solid var(--line);
   color: var(--text-soft);
-  font-size: 12.5px;
-  line-height: 1.6;
+  font-size: 14px;
+  line-height: 1.75;
 }
 
 h4 {
-  margin: 0 0 4px;
+  margin: 0 0 6px;
   color: var(--accent);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 500;
 }
 
 .details p {
-  margin: 0 0 12px;
+  margin: 0 0 18px;
 }
 
 .details ul {
   display: grid;
-  gap: 6px;
+  gap: 8px;
   margin: 0;
-  padding-left: 16px;
+  padding-left: 18px;
 }
 
 .details li::marker {
   color: var(--accent);
 }
 
-/* The first project is twice as wide: a large drawing, with the figures beside the text. */
-@media (min-width: 761px) {
-  :host(.is-wide) .stage {
-    flex: 1;
-    min-height: 236px;
+/* The first project has a whole row: a larger drawing, with the text beside it when there is room. */
+@media (min-width: 761px) and (max-width: 999px) {
+  .stage app-project-visual {
+    height: 150px;
   }
 
   :host(.is-wide) app-project-visual {
-    --label-size: 11.5px;
-    --note-size: 11px;
+    --label-size: 12px;
+    --note-size: 11.5px;
+    height: 240px;
+  }
+}
+
+@media (min-width: 1000px) {
+  :host(.is-wide) .card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+  }
+
+  :host(.is-wide) .stage {
+    min-height: 372px;
+  }
+
+  :host(.is-wide) app-project-visual {
+    --label-size: 13px;
+    --note-size: 12.5px;
     position: absolute;
-    inset: 10px 16px;
+    inset: 28px;
     height: auto;
   }
 
   :host(.is-wide) .body {
-    display: grid;
-    flex: none;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-    column-gap: 26px;
+    justify-content: center;
+    padding: 34px 36px;
   }
 
-  :host(.is-wide) .body > :not(.results) {
-    grid-column: 1;
+  :host(.is-wide) .actions {
+    margin-top: 0;
   }
 
-  :host(.is-wide) .results {
-    grid-column: 2;
-    grid-row: 1 / span 4;
-    align-content: center;
-    gap: 14px;
-    margin: 0;
-    padding: 0 0 0 24px;
-    border-block: 0;
-    border-left: 1px solid var(--line);
+  :host(.is-wide) .details {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Tighter on phones, where the page already gives the cards less room. */
+@media (max-width: 760px) {
+  .stage {
+    padding: 14px 12px;
+  }
+
+  .stage app-project-visual {
+    height: 150px;
+  }
+
+  .body {
+    padding: 22px 20px 24px;
+  }
+
+  h3 {
+    font-size: 18px;
+  }
+
+  .summary {
+    font-size: 14px;
+  }
+
+  .details-content {
+    padding: 20px;
   }
 }
 

@@ -1,19 +1,17 @@
+.section-heading {
+  margin-bottom: 36px;
+}
+
+/* Two projects per row. The first one has a row of its own, so the other six pair up. */
 .featured,
 .more {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
-}
-
-/* The first project takes two of the three places, so five projects fill two rows. */
-@media (min-width: 1080px) {
-  .featured {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+  gap: 36px 32px;
 }
 
 .featured > :first-child {
-  grid-column: span 2;
+  grid-column: 1 / -1;
 }
 
 /* Neighbours keep their own height while a card is open. */
@@ -23,18 +21,21 @@
 }
 
 .more-title {
-  margin: 40px 0 16px;
-  font-size: 17px;
+  margin: 64px 0 24px;
+  font-size: 22px;
   font-weight: 500;
+  letter-spacing: -0.02em;
 }
 
 @media (max-width: 760px) {
   .featured,
   .more {
     grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
   }
 
-  .featured > :first-child {
-    grid-column: auto;
+  .more-title {
+    margin: 48px 0 20px;
+    font-size: 19px;
   }
 }
